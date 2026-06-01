@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Turk Tili Zamonlari Testi 🇹🇷</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ivory:#fdf8f0;--card:#fff;--navy:#1a3a5c;--gold:#c8960c;
+  --gold-lt:#fef3c7;--correct:#15803d;--wrong:#b91c1c;
+  --correct-bg:#f0fdf4;--wrong-bg:#fef2f2;--gray:#6b7280;
+  --border:#e5e0d6;--shadow:0 4px 24px rgba(26,58,92,.10);--r:16px;
+}
+html,body{min-height:100vh;background:var(--ivory);font-family:'Nunito',sans-serif;color:var(--navy)}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:repeating-linear-gradient(45deg,transparent,transparent 28px,rgba(200,150,12,.04) 28px,rgba(200,150,12,.04) 30px),
+  repeating-linear-gradient(-45deg,transparent,transparent 28px,rgba(26,58,92,.03) 28px,rgba(26,58,92,.03) 30px);}
+.screen{display:none;position:relative;z-index:1}.screen.active{display:block}
+.page{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:36px 16px 72px}
+/* Welcome */
+.welcome-header{text-align:center;margin-bottom:44px}
+.welcome-header .flag{font-size:54px;margin-bottom:14px;display:block;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.welcome-header h1{font-family:'Playfair Display',serif;font-size:clamp(26px,5vw,42px);line-height:1.2}
+.welcome-header p{color:var(--gray);font-size:16px;margin-top:10px}
+.level-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;width:100%;max-width:900px}
+.level-card{background:var(--card);border-radius:var(--r);padding:28px 24px;cursor:pointer;
+  box-shadow:var(--shadow);border:2px solid transparent;transition:all .22s;position:relative;overflow:hidden;}
+.level-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--accent,var(--gold));transition:height .22s}
+.level-card:hover{transform:translateY(-5px);box-shadow:0 14px 44px rgba(26,58,92,.18);border-color:var(--accent,var(--gold))}
+.level-card:hover::before{height:6px}
+.level-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;
+  font-weight:700;font-size:13px;margin-bottom:12px;
+  background:color-mix(in srgb,var(--accent,var(--gold)) 15%,transparent);color:var(--accent,var(--gold));}
+.level-card h2{font-family:'Playfair Display',serif;font-size:22px;margin-bottom:6px}
+.level-card>p{color:var(--gray);font-size:14px;margin-bottom:4px}
+.q-count{font-size:13px;color:#9ca3af;margin-bottom:14px}
+.tense-tags{display:flex;flex-wrap:wrap;gap:6px}
+.tense-tag{background:var(--ivory);border:1px solid var(--border);border-radius:6px;padding:3px 9px;font-size:11px}
+.tenses-reference{margin-top:52px;width:100%;max-width:900px}
+.tenses-reference h3{font-family:'Playfair Display',serif;font-size:20px;text-align:center;margin-bottom:20px}
+.ref-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.ref-card{background:var(--card);border-radius:12px;padding:14px 16px;border-left:4px solid var(--tc,var(--gold));box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.ref-card .ref-name{font-weight:700;font-size:14px;margin-bottom:2px}
+.ref-card .ref-rule{font-size:12px;color:var(--gray)}
+.ref-card .ref-ex{font-size:12px;color:var(--navy);margin-top:4px;font-style:italic}
+/* Quiz */
+.quiz-wrap{width:100%;max-width:680px}
+.quiz-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;gap:12px}
+.back-btn{background:none;border:1px solid var(--border);border-radius:8px;padding:7px 14px;
+  font-family:'Nunito',sans-serif;font-size:13px;color:var(--gray);cursor:pointer;transition:all .18s;white-space:nowrap;}
+.back-btn:hover{background:var(--ivory);color:var(--navy)}
+.progress-wrap{flex:1}
+.progress-label{font-size:12px;color:var(--gray);margin-bottom:5px;text-align:right}
+.progress-bar{height:6px;background:var(--border);border-radius:999px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--gold),#f59e0b);border-radius:999px;transition:width .45s ease}
+.level-tag{font-size:13px;font-weight:700;color:var(--gray);min-width:60px;text-align:right}
+.question-card{background:var(--card);border-radius:var(--r);padding:32px 28px;
+  box-shadow:var(--shadow);margin-bottom:14px;animation:slideIn .25s ease;}
+@keyframes slideIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.tense-badge-q{display:inline-block;padding:4px 13px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:18px;color:#fff}
+.question-text{font-family:'Playfair Display',serif;font-size:clamp(15px,2.5vw,18px);line-height:1.6;white-space:pre-line}
+.options-grid{display:flex;flex-direction:column;gap:10px;margin-top:24px}
+.option-btn{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:12px;
+  border:2px solid var(--border);background:var(--card);cursor:pointer;text-align:left;
+  font-family:'Nunito',sans-serif;font-size:14px;color:var(--navy);transition:all .18s;width:100%;line-height:1.4;}
+.option-btn:not(.answered):hover{border-color:var(--gold);background:var(--gold-lt);transform:translateX(4px)}
+.option-btn.correct{border-color:var(--correct);background:var(--correct-bg);color:var(--correct);font-weight:700}
+.option-btn.wrong{border-color:var(--wrong);background:var(--wrong-bg);color:var(--wrong)}
+.option-btn.dimmed{opacity:.4;cursor:default}
+.opt-letter{width:28px;height:28px;border-radius:50%;background:var(--ivory);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;transition:all .18s;}
+.option-btn.correct .opt-letter{background:var(--correct);border-color:var(--correct);color:#fff}
+.option-btn.wrong .opt-letter{background:var(--wrong);border-color:var(--wrong);color:#fff}
+.explanation-box{background:var(--card);border-radius:12px;padding:18px 20px;
+  border-left:4px solid var(--correct);box-shadow:var(--shadow);margin-bottom:14px;animation:slideIn .3s ease;}
+.explanation-box.wrong-exp{border-left-color:var(--wrong)}
+.exp-head{font-weight:700;font-size:14px;margin-bottom:8px}
+.exp-head.c{color:var(--correct)}.exp-head.w{color:var(--wrong)}
+.explanation-box p{font-size:14px;color:#374151;white-space:pre-line;line-height:1.65}
+.next-btn{width:100%;padding:14px;background:linear-gradient(135deg,var(--navy),#2a5298);
+  color:#fff;border:none;border-radius:12px;font-family:'Nunito',sans-serif;
+  font-size:16px;font-weight:700;cursor:pointer;transition:all .2s;
+  display:flex;align-items:center;justify-content:center;gap:8px;}
+.next-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(26,58,92,.3)}
+/* Results */
+.results-card{background:var(--card);border-radius:var(--r);padding:40px 32px;
+  box-shadow:var(--shadow);text-align:center;max-width:520px;width:100%;animation:slideIn .3s ease;}
+.results-card h2{font-family:'Playfair Display',serif;font-size:28px;margin-bottom:6px}
+.result-emoji{font-size:40px;margin-bottom:4px}
+.result-sub{color:var(--gray);font-size:14px;margin-top:4px}
+.score-circle{width:120px;height:120px;border-radius:50%;
+  background:linear-gradient(135deg,var(--navy),#2a5298);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  margin:24px auto;color:#fff;box-shadow:0 8px 32px rgba(26,58,92,.3);}
+.score-num{font-size:38px;font-weight:700;line-height:1}
+.score-denom{font-size:14px;opacity:.75}
+.score-msg{font-size:15px;color:var(--gray);margin-bottom:28px}
+.score-msg strong{color:var(--navy)}
+.breakdown-title{font-weight:700;font-size:15px;margin-bottom:12px;text-align:left}
+.breakdown-list{display:flex;flex-direction:column;gap:8px;margin-bottom:28px}
+.breakdown-row{display:flex;align-items:center;justify-content:space-between;
+  padding:10px 14px;background:var(--ivory);border-radius:8px;font-size:14px;}
+.br-tense{font-weight:600}.br-score{font-weight:700}
+.br-score.good{color:var(--correct)}.br-score.mid{color:#d97706}.br-score.bad{color:var(--wrong)}
+.results-actions{display:flex;flex-direction:column;gap:10px}
+.retry-btn{padding:13px;background:linear-gradient(135deg,var(--navy),#2a5298);color:#fff;
+  border:none;border-radius:12px;font-family:'Nunito',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;}
+.retry-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(26,58,92,.3)}
+.home-btn{padding:12px;background:var(--ivory);color:var(--navy);border:2px solid var(--border);
+  border-radius:12px;font-family:'Nunito',sans-serif;font-size:15px;font-weight:600;cursor:pointer;transition:all .2s;}
+.home-btn:hover{border-color:var(--navy);background:var(--card)}
+@media(max-width:480px){.question-card{padding:22px 16px}.level-grid{grid-template-columns:1fr}.ref-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<!-- WELCOME -->
+<div id="screen-welcome" class="screen active">
+ <div class="page">
+  <div class="welcome-header">
+   <span class="flag">🇹🇷</span>
+   <h1>Turk Tili Zamonlari<br>Testi</h1>
+   <p>Daraja tanlang — 100 savol, har safar aralashtirilib beriladi</p>
+  </div>
+  <div class="level-grid">
+   <div class="level-card" style="--accent:#16a34a" onclick="startLevel('A1')">
+    <div class="level-badge" style="--accent:#16a34a">A1 · Boshlang'ich</div>
+    <h2>A1 — Boshlang'ich</h2>
+    <p>Asosiy zamonlar — hozirgi, o'tgan va kelajak</p>
+    <div class="q-count">100 savol · aralashtirilib beriladi</div>
+    <div class="tense-tags">
+     <span class="tense-tag">Şimdiki (-iyor)</span><span class="tense-tag">Geçmiş (-di)</span>
+     <span class="tense-tag">Gelecek (-ecek)</span><span class="tense-tag">Geniş (-ir/-ar)</span>
+    </div>
+   </div>
+   <div class="level-card" style="--accent:#ea580c" onclick="startLevel('B1')">
+    <div class="level-badge" style="--accent:#ea580c">B1 · O'rta daraja</div>
+    <h2>B1 — O'rta daraja</h2>
+    <p>Geniş zamon, miş'li geçmiş va inkor shakllar</p>
+    <div class="q-count">100 savol · aralashtirilib beriladi</div>
+    <div class="tense-tags">
+     <span class="tense-tag">Geniş Zaman</span><span class="tense-tag">-miş'li Geçmiş</span>
+     <span class="tense-tag">Inkor shakllar</span><span class="tense-tag">Zamon farqlari</span>
+    </div>
+   </div>
+   <div class="level-card" style="--accent:#9333ea" onclick="startLevel('B2')">
+    <div class="level-badge" style="--accent:#9333ea">B2 · Yuqori o'rta</div>
+    <h2>B2 — Yuqori o'rta</h2>
+    <p>Murakkab zamonlar va shartli gaplar</p>
+    <div class="q-count">100 savol · aralashtirilib beriladi</div>
+    <div class="tense-tags">
+     <span class="tense-tag">-iyordu</span><span class="tense-tag">-mişti</span>
+     <span class="tense-tag">Shartli (-sa)</span><span class="tense-tag">-ecekti</span>
+    </div>
+   </div>
+  </div>
+  <div class="tenses-reference">
+   <h3>📖 Zamonlar qisqacha ma'lumotnomasi</h3>
+   <div class="ref-grid">
+    <div class="ref-card" style="--tc:#2563eb"><div class="ref-name" style="color:#2563eb">Şimdiki Zaman</div><div class="ref-rule">kök + -(i)yor + şahs</div><div class="ref-ex">gel → geliyor-um</div></div>
+    <div class="ref-card" style="--tc:#7c3aed"><div class="ref-name" style="color:#7c3aed">Geçmiş Zaman</div><div class="ref-rule">kök + -di/-dı/-ti/-tı + şahs</div><div class="ref-ex">git → git-ti-m</div></div>
+    <div class="ref-card" style="--tc:#059669"><div class="ref-name" style="color:#059669">Gelecek Zaman</div><div class="ref-rule">kök + -ecek/-acak + şahs</div><div class="ref-ex">gel → gel-ecek-im</div></div>
+    <div class="ref-card" style="--tc:#d97706"><div class="ref-name" style="color:#d97706">Geniş Zaman</div><div class="ref-rule">kök + -ir/-ar/-er/-ır + şahs</div><div class="ref-ex">iç → iç-er-im</div></div>
+    <div class="ref-card" style="--tc:#ea580c"><div class="ref-name" style="color:#ea580c">-miş'li Geçmiş</div><div class="ref-rule">kök + -miş/-mış/-müş/-muş</div><div class="ref-ex">gel → gel-miş</div></div>
+    <div class="ref-card" style="--tc:#dc2626"><div class="ref-name" style="color:#dc2626">O'tgan davomli</div><div class="ref-rule">kök + -iyor + -du/-dı</div><div class="ref-ex">uyu → uyu-yor-du-m</div></div>
+   </div>
+  </div>
+ </div>
+</div>
+<!-- QUIZ -->
+<div id="screen-quiz" class="screen">
+ <div class="page">
+  <div class="quiz-wrap">
+   <div class="quiz-top">
+    <button class="back-btn" onclick="goHome()">← Chiqish</button>
+    <div class="progress-wrap">
+     <div class="progress-label" id="progress-label">1 / 100</div>
+     <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+    </div>
+    <div class="level-tag" id="level-tag">A1</div>
+   </div>
+   <div class="question-card" id="question-card">
+    <div class="tense-badge-q" id="tense-badge"></div>
+    <div class="question-text" id="question-text"></div>
+    <div class="options-grid" id="options-grid"></div>
+   </div>
+   <div id="explanation-area" style="display:none">
+    <div class="explanation-box" id="explanation-box">
+     <div class="exp-head" id="exp-head"></div>
+     <p id="exp-text"></p>
+    </div>
+    <button class="next-btn" id="next-btn" onclick="nextQuestion()"></button>
+   </div>
+  </div>
+ </div>
+</div>
+<!-- RESULTS -->
+<div id="screen-results" class="screen">
+ <div class="page">
+  <div class="results-card">
+   <div class="result-emoji" id="result-emoji">🏆</div>
+   <h2>Test yakunlandi!</h2>
+   <p class="result-sub" id="result-sub"></p>
+   <div class="score-circle">
+    <span class="score-num" id="score-num">0</span>
+    <span class="score-denom" id="score-denom">/ 100</span>
+   </div>
+   <p class="score-msg"><strong id="score-msg-text"></strong></p>
+   <div class="breakdown-title">Zamonlar bo'yicha natija:</div>
+   <div class="breakdown-list" id="breakdown-list"></div>
+   <div class="results-actions">
+    <button class="retry-btn" onclick="retryLevel()">🔄 Qaytadan urinish</button>
+    <button class="home-btn" onclick="goHome()">🏠 Daraja tanlash</button>
+   </div>
+  </div>
+ </div>
+</div>
+<script>
+const TC={
+  "Şimdiki Zaman":"#2563eb","Geçmiş Zaman":"#7c3aed",
+  "Gelecek Zaman":"#059669","Geniş Zaman":"#d97706",
+  "Miş'li Geçmiş":"#ea580c","O'tgan davomli zamon":"#dc2626",
+  "O'tgan mukammal":"#6d28d9","O'tgan kelgusi":"#0891b2",
+  "Shartli gap":"#be185d"
+};
+const LEVEL_META={
+  A1:{label:"A1",title:"Boshlang'ich"},
+  B1:{label:"B1",title:"O'rta daraja"},
+  B2:{label:"B2",title:"Yuqori o'rta"}
+};
+const QUESTIONS={
+  A1:[
+  {tense:"Şimdiki Zaman",q:"Bo'sh joyni to'ldiring:\n\"Ben şu an kitap ___.\" (o'qimoqdaman)",opts:["okurdum", "okuyorum", "okudum", "okuyacağım"],ans:1,exp:"oku+yor+um = okuyorum\n-iyor qo'shimchasi HOZIR sodir bo'layotgan harakat uchun."},
+  {tense:"Şimdiki Zaman",q:"\"Sen şu an nereye ___?\" (Hozir qayerga ketyapsan?)",opts:["gittin", "gidiyorsun", "gideceksin", "gidersin"],ans:1,exp:"git+iyor+sun = gidiyorsun\nSen uchun şimdiki zamon: -iyor+sun."},
+  {tense:"Şimdiki Zaman",q:"\"O şu an ne ___?\" (U hozir nima qilayotir?)",opts:["yaptı", "yapacak", "yapıyor", "yapar"],ans:2,exp:"yap+ıyor = yapıyor\nO uchun şimdiki zamon: -iyor."},
+  {tense:"Şimdiki Zaman",q:"\"Biz şu an ___.\" (Biz hozir gaplaşmoqdamiz)",opts:["konuştuk", "konuşacağız", "konuşuyoruz", "konuşuruz"],ans:2,exp:"konuş+uyor+uz = konuşuyoruz\nBiz uchun: -iyor+uz."},
+  {tense:"Şimdiki Zaman",q:"\"Siz şu an ne ___?\" (Sizlar hozir nima istamoqdasiz?)",opts:["istediniz", "isteyeceksiniz", "istiyorsunuz", "istersiniz"],ans:2,exp:"iste+iyor+sunuz = istiyorsunuz\nSiz uchun: -iyor+sunuz."},
+  {tense:"Şimdiki Zaman",q:"\"Onlar şu an ___.\" (Ular hozir o'ylayotir)",opts:["düşündüler", "düşünecekler", "düşünüyorlar", "düşünürler"],ans:2,exp:"düşün+üyor+lar = düşünüyorlar\nOnlar uchun: -iyor+lar."},
+  {tense:"Şimdiki Zaman",q:"\"O şimdi uyuyor.\" — Bu gap qaysi zamonda?",opts:["Geçmiş Zaman", "Gelecek Zaman", "Şimdiki Zaman", "Geniş Zaman"],ans:2,exp:"'-iyor' qo'shimchasi şimdiki zamon belgisi.\nuyu+yor = uyuyor."},
+  {tense:"Şimdiki Zaman",q:"\"Ben şu an seni ___.\" (Men hozir seni kutmoqdaman)",opts:["bekledim", "bekliyorum", "bekleyeceğim", "beklerim"],ans:1,exp:"bekle+iyor+um = bekliyorum\nBen uchun şimdiki zomon: -iyor+um."},
+  {tense:"Şimdiki Zaman",q:"\"Ben şu an ___.\" (Men hozir yemayapman — inkor)",opts:["yemedim", "yemiyorum", "yemeyeceğim", "yemem"],ans:1,exp:"ye+mi+yor+um = yemiyorum\nŞimdiki zamon inkor: -mi/-mı + -yor + şahs."},
+  {tense:"Şimdiki Zaman",q:"\"O şu an bana ___.\" (U hozir menga qaramoqda)",opts:["baktı", "bakıyor", "bakacak", "bakar"],ans:1,exp:"bak+ıyor = bakıyor\n'Şu an' + -iyor = şimdiki zamon."},
+  {tense:"Şimdiki Zaman",q:"\"Biz şu an ders ___.\" (Biz hozir dars o'rganmoqdamiz)",opts:["öğrendik", "öğreneceğiz", "öğreniyoruz", "öğreniriz"],ans:2,exp:"öğren+iyor+uz = öğreniyoruz\nBiz uchun: -iyor+uz."},
+  {tense:"Şimdiki Zaman",q:"\"Sen neden ___?\" (Nima uchun yig'layapsan?)",opts:["ağladın", "ağlıyorsun", "ağlayacaksın", "ağlarsın"],ans:1,exp:"ağla+ıyor+sun = ağlıyorsun\nHozir sodir bo'layotgan holat."},
+  {tense:"Şimdiki Zaman",q:"\"Onlar şu an şarkı ___.\" (Ular hozir ashula aytmoqda)",opts:["söylediler", "söylüyorlar", "söyleyecekler", "söylerler"],ans:1,exp:"söyle+iyor+lar = söylüyorlar\nOnlar uchun şimdiki zamon."},
+  {tense:"Şimdiki Zaman",q:"\"O şu an mektup ___.\" (U hozir xat yozmoqda)",opts:["yazdı", "yazıyor", "yazacak", "yazar"],ans:1,exp:"yaz+ıyor = yazıyor\nO uchun şimdiki zaman."},
+  {tense:"Şimdiki Zaman",q:"\"Ben şu an müzik ___.\" (Men hozir musiqa tinglayapman)",opts:["dinledim", "dinliyorum", "dinleyeceğim", "dinlerim"],ans:1,exp:"dinle+iyor+um = dinliyorum\nBen uchun: -iyor+um."},
+  {tense:"Şimdiki Zaman",q:"\"Siz şu an neden ___?\" (Nima uchun kulmoqdasiz?)",opts:["güldünüz", "gülüyorsunuz", "güleceğiniz", "gülersiniz"],ans:1,exp:"gül+üyor+sunuz = gülüyorsunuz\nSiz uchun: -iyor+sunuz."},
+  {tense:"Şimdiki Zaman",q:"\"Şu an\" so'zi qaysi zamon uchun asosiy belgi?",opts:["Geçmiş Zaman", "Geniş Zaman", "Gelecek Zaman", "Şimdiki Zaman"],ans:3,exp:"'Şu an' (hozir) belgisi şimdiki zamon uchun.\n'Dün'→geçmiş · 'Yarın'→gelecek · 'Her gün'→geniş."},
+  {tense:"Şimdiki Zaman",q:"\"Biz şu an yürüyüş ___.\" (Biz hozir sayr qilmoqdamiz)",opts:["yaptık", "yapıyoruz", "yapacağız", "yaparız"],ans:1,exp:"yap+ıyor+uz = yapıyoruz\nBiz uchun: -iyor+uz."},
+  {tense:"Şimdiki Zaman",q:"\"O şu an ___.\" (U hozir gapirmayapti — inkor)",opts:["konuşmadı", "konuşmuyor", "konuşmayacak", "konuşmaz"],ans:1,exp:"konuş+mu+yor = konuşmuyor\nŞimdiki zamon inkor 3-şahs."},
+  {tense:"Şimdiki Zaman",q:"\"Ben şu an kapıyı ___.\" (Men hozir eshikni ochmoqdaman)",opts:["açtım", "açıyorum", "açacağım", "açarım"],ans:1,exp:"aç+ıyor+um = açıyorum\nBen uchun şimdiki zaman."},
+  {tense:"Şimdiki Zaman",q:"\"Onlar şu an ___.\" (Ular hozir uxlamoqda)",opts:["uyudular", "uyuyorlar", "uyuyacaklar", "uyurlar"],ans:1,exp:"uyu+yor+lar = uyuyorlar\nOnlar uchun şimdiki zaman."},
+  {tense:"Şimdiki Zaman",q:"\"Siz şu an ne ___?\" (Sizlar hozir nima yemoqdasiz?)",opts:["yediniz", "yiyorsunuz", "yiyeceksiniz", "yersiniz"],ans:1,exp:"ye+iyor+sunuz = yiyorsunuz\nMaxsus shakl: ye+iyor→yiyor+sunuz."},
+  {tense:"Şimdiki Zaman",q:"\"Ben şu an çok ___.\" (Men hozir juda ishlayapman)",opts:["çalıştım", "çalışıyorum", "çalışacağım", "çalışırım"],ans:1,exp:"çalış+ıyor+um = çalışıyorum\nBen uchun şimdiki zaman."},
+  {tense:"Şimdiki Zaman",q:"\"O şu an beni ___.\" (U hozir meni ko'rmoqda)",opts:["gördü", "görüyor", "görecek", "görür"],ans:1,exp:"gör+üyor = görüyor\nO uchun: -üyor (ö unlisi)."},
+  {tense:"Şimdiki Zaman",q:"\"Ben şu an arkadaşımla ___.\" (Men hozir do'stim bilan gaplaşmoqdaman)",opts:["konuştum", "konuşuyorum", "konuşacağım", "konuşurum"],ans:1,exp:"konuş+uyor+um = konuşuyorum\nBen uchun -iyor+um."},
+  {tense:"Şimdiki Zaman",q:"\"Sen şu an ne ___?\" (Sen hozir nima ichmoqdasan?)",opts:["içtin", "içeceksin", "içiyorsun", "içersin"],ans:2,exp:"iç+iyor+sun = içiyorsun\nSen uchun şimdiki zaman: -iyor+sun."},
+  {tense:"Şimdiki Zaman",q:"\"Biz şu an ___.\" (Biz hozir kutmoqdamiz)",opts:["bekledik", "bekliyoruz", "bekleyeceğiz", "bekleriz"],ans:1,exp:"bekle+iyor+uz = bekliyoruz\nBiz uchun şimdiki zaman."},
+  {tense:"Şimdiki Zaman",q:"\"O şu an ne ___?\" (U hozir nima o'qimoqda)",opts:["okudu", "okuyacak", "okuyor", "okur"],ans:2,exp:"oku+yor = okuyor\nO uchun: -iyor."},
+  {tense:"Şimdiki Zaman",q:"\"Ben şu an çalışıyorum.\" — Bu gapda qaysi zamon?",opts:["Gelecek Zaman", "Geçmiş Zaman", "Geniş Zaman", "Şimdiki Zaman"],ans:3,exp:"çalış+ıyor+um = çalışıyorum\n-iyor = şimdiki zomon."},
+  {tense:"Şimdiki Zaman",q:"\"O şu an ___.\" (U hozir ichmoqda)",opts:["içti", "içecek", "içiyor", "içer"],ans:2,exp:"iç+iyor = içiyor\nO uchun şimdiki zaman: -iyor."},
+  {tense:"Geçmiş Zaman",q:"\"Ben dün okula ___.\" (Men kecha maktabga bordim)",opts:["gidiyorum", "gideceğim", "gittim", "giderim"],ans:2,exp:"git+ti+m = gittim\n'Dün' + -di'li geçmiş. (git→gitt qoidasi)"},
+  {tense:"Geçmiş Zaman",q:"\"Sen dün ne ___?\" (Sen kecha nima yedin?)",opts:["yiyorsun", "yiyeceksin", "yedin", "yersin"],ans:2,exp:"ye+di+n = yedin\nSen uchun geçmiş: -di+n."},
+  {tense:"Geçmiş Zaman",q:"\"O dün kitap ___.\" (U kecha kitob o'qidi)",opts:["okuyor", "okuyacak", "okudu", "okur"],ans:2,exp:"oku+du = okudu\nO uchun geçmiş: -du."},
+  {tense:"Geçmiş Zaman",q:"\"Biz dün ne ___?\" (Biz kecha nima qildik?)",opts:["yapıyoruz", "yapacağız", "yaptık", "yaparız"],ans:2,exp:"yap+tı+k = yaptık\nBiz uchun: -tı+k."},
+  {tense:"Geçmiş Zaman",q:"\"Siz dün nerede ___?\" (Siz kecha qayerda o'tirdingiz?)",opts:["oturuyorsunuz", "oturacaksınız", "oturdunuz", "oturursiniz"],ans:2,exp:"otur+du+nuz = oturdunuz\nSiz uchun: -du+nuz."},
+  {tense:"Geçmiş Zaman",q:"\"Onlar dün ___.\" (Ular kecha keldi)",opts:["geliyorlar", "gelecekler", "geldiler", "gelirler"],ans:2,exp:"gel+di+ler = geldiler\nOnlar uchun geçmiş: -di+ler."},
+  {tense:"Geçmiş Zaman",q:"\"Dün sinemaya gittim.\" — Bu gap qaysi zamonda?",opts:["Şimdiki Zaman", "Gelecek Zaman", "Geniş Zaman", "Geçmiş Zaman"],ans:3,exp:"git+ti+m = gittim\n'Dün' belgisi + -di'li geçmiş."},
+  {tense:"Geçmiş Zaman",q:"\"Ben sabah kahve ___.\" (Men ertalab qahva ichdim)",opts:["içiyor", "içecek", "içtim", "içer"],ans:2,exp:"iç+ti+m = içtim\nBen uchun: -ti+m."},
+  {tense:"Geçmiş Zaman",q:"\"O bana hediye ___.\" (U menga sovg'a berdi)",opts:["veriyor", "verecek", "verdi", "verir"],ans:2,exp:"ver+di = verdi\nO uchun geçmiş: -di."},
+  {tense:"Geçmiş Zaman",q:"\"Ben dün okula ___.\" (Men kecha maktabga BORMADIM)",opts:["gitmiyorum", "gitmeyeceğim", "gitmedim", "gitmem"],ans:2,exp:"git+me+di+m = gitmedim\n-di'li geçmiş inkor: -me+-di+şahs."},
+  {tense:"Geçmiş Zaman",q:"\"Sen dün ne zaman ___?\" (Sen kecha qachon uxlading?)",opts:["uyuyorsun", "uyuyacaksın", "uyudun", "uyursun"],ans:2,exp:"uyu+du+n = uyudun\nSen uchun: -du+n."},
+  {tense:"Geçmiş Zaman",q:"\"Biz dün parkta ___.\" (Biz kecha parkda o'yin o'ynaidik)",opts:["oynıyoruz", "oynayacağız", "oynadık", "oynarız"],ans:2,exp:"oyna+dı+k = oynadık\nBiz uchun: -dı+k."},
+  {tense:"Geçmiş Zaman",q:"\"Siz dün ne ___?\" (Siz kecha nima qildingiz?)",opts:["yapıyorsunuz", "yapacaksınız", "yaptınız", "yaparsınız"],ans:2,exp:"yap+tı+nız = yaptınız\nSiz uchun: -tı+nız."},
+  {tense:"Geçmiş Zaman",q:"\"Onlar dün şarkı ___.\" (Ular kecha ashula aytdi)",opts:["söylüyorlar", "söyleyecekler", "söylediler", "söylerler"],ans:2,exp:"söyle+di+ler = söylediler\nOnlar uchun: -di+ler."},
+  {tense:"Geçmiş Zaman",q:"\"Ben bu filmi ___.\" (Men bu filmni ko'rdim)",opts:["görüyorum", "göreceğim", "gördüm", "görürüm"],ans:2,exp:"gör+dü+m = gördüm\n-dü (ö unlisi bor)."},
+  {tense:"Geçmiş Zaman",q:"\"Sen bugün erken ___.\" (Sen bugun erta turding)",opts:["kalkıyorsun", "kalkacaksın", "kalktın", "kalkarsın"],ans:2,exp:"kalk+tı+n = kalktın\n-tı (kalk sert)."},
+  {tense:"Geçmiş Zaman",q:"\"O dün bize ___.\" (U kecha bizga KELMADI)",opts:["gelmiyor", "gelmeyecek", "gelmedi", "gelmez"],ans:2,exp:"gel+me+di = gelmedi\nO uchun geçmiş inkor: -me+di."},
+  {tense:"Geçmiş Zaman",q:"\"Biz dün sabah ___.\" (Biz kecha ertalab yugurdik)",opts:["koşuyoruz", "koşacağız", "koştuk", "koşarız"],ans:2,exp:"koş+tu+k = koştuk\n-tu (koş sert)."},
+  {tense:"Geçmiş Zaman",q:"\"Ben bu soruyu ___.\" (Men bu savolni topdim)",opts:["buluyorum", "bulacağım", "buldum", "bulurum"],ans:2,exp:"bul+du+m = buldum\n-du (bul yumshoq)."},
+  {tense:"Geçmiş Zaman",q:"\"O kapıyı ___.\" (U eshikni yopdi)",opts:["kapatıyor", "kapatacak", "kapattı", "kapatır"],ans:2,exp:"kapat+tı = kapattı\nO uchun: -tı (sert)."},
+  {tense:"Geçmiş Zaman",q:"\"Dün\" so'zi qaysi zamon uchun belgi?",opts:["Şimdiki Zaman", "Geniş Zaman", "Geçmiş Zaman", "Gelecek Zaman"],ans:2,exp:"'Dün' (kecha) geçmiş zaman belgisi."},
+  {tense:"Geçmiş Zaman",q:"\"Ben bu şarkıyı ___.\" (Men bu ashulani tingladim)",opts:["dinliyorum", "dinleyeceğim", "dinledim", "dinlerim"],ans:2,exp:"dinle+di+m = dinledim\nBen uchun: -di+m."},
+  {tense:"Geçmiş Zaman",q:"\"O bana bir şey ___.\" (U menga biror narsa aytdi)",opts:["söylüyor", "söyleyecek", "söyledi", "söyler"],ans:2,exp:"söyle+di = söyledi\nO uchun geçmiş."},
+  {tense:"Geçmiş Zaman",q:"\"Siz dün nereye ___?\" (Sizlar kecha qaerga bordingiz?)",opts:["gidiyorsunuz", "gideceksiniz", "gittiniz", "gidersiniz"],ans:2,exp:"git+ti+niz = gittiniz\nSiz uchun: -ti+niz."},
+  {tense:"Geçmiş Zaman",q:"\"Ben bugün sabah ___.\" (Men bugun ertalab uyg'ondim)",opts:["uyanıyorum", "uyanacağım", "uyandım", "uyanırım"],ans:2,exp:"uyan+dı+m = uyandım\nBen uchun: -dı+m."},
+  {tense:"Geçmiş Zaman",q:"\"Onlar dün erken ___.\" (Ular kecha erta turdi)",opts:["kalkıyor", "kalkacak", "kalktılar", "kalkarlar"],ans:2,exp:"kalk+tı+lar = kalktılar\nOnlar uchun: -tı+lar."},
+  {tense:"Geçmiş Zaman",q:"\"Sen dün bana neden ___?\" (Sen kecha menga nima uchun yozmading?)",opts:["yazmıyorsun", "yazmayacaksın", "yazmadın", "yazmazsın"],ans:2,exp:"yaz+ma+dı+n = yazmadın\nSen uchun geçmiş inkor."},
+  {tense:"Geçmiş Zaman",q:"\"Biz bu filmi daha önce ___.\" (Biz bu filmni ilgari ko'rganmiz)",opts:["görüyoruz", "göreceğiz", "gördük", "görürüz"],ans:2,exp:"gör+dü+k = gördük\nBiz uchun: -dü+k."},
+  {tense:"Geçmiş Zaman",q:"\"O bana güldü.\" — Bu gapni to'g'ri tarjimasi?",opts:["U menga kuladi", "U menga kulayotir", "U menga kuldi", "U menga kular"],ans:2,exp:"gül+dü = güldü. O'tgan zamon: kuldi."},
+  {tense:"Geçmiş Zaman",q:"\"O dün bize yardım ___.\" (U kecha bizga yordam berdi)",opts:["ediyor", "edecek", "etti", "eder"],ans:2,exp:"et+ti = etti\n'et-' fe'li uchun: -ti."},
+  {tense:"Geçmiş Zaman",q:"\"Ben bu haberi ___.\" (Men bu xabarni eshitdim)",opts:["duyuyorum", "duyacağım", "duydum", "duyarım"],ans:2,exp:"duy+du+m = duydum\nBen uchun: -du+m."},
+  {tense:"Gelecek Zaman",q:"\"Ben yarın ___.\" (Men ertaga boraman)",opts:["gidiyorum", "gittim", "gideceğim", "giderim"],ans:2,exp:"git+ecek+im = gideceğim\n'Yarın' + -ecek/-acak."},
+  {tense:"Gelecek Zaman",q:"\"Sen yarın ne ___?\" (Sen ertaga nima qilasan?)",opts:["yapıyorsun", "yaptın", "yapacaksın", "yaparsın"],ans:2,exp:"yap+acak+sın = yapacaksın\nSen uchun: -acak+sın."},
+  {tense:"Gelecek Zaman",q:"\"O yarın bize ___.\" (U ertaga bizga keladi)",opts:["geliyor", "geldi", "gelecek", "gelir"],ans:2,exp:"gel+ecek = gelecek\nO uchun: -ecek."},
+  {tense:"Gelecek Zaman",q:"\"Biz hafta sonu ___.\" (Biz dam olish kunida dam olamiz)",opts:["dinleniyoruz", "dinlendik", "dinleneceğiz", "dinleniriz"],ans:2,exp:"dinlen+ecek+iz = dinleneceğiz\nBiz uchun: -ecek+iz."},
+  {tense:"Gelecek Zaman",q:"\"Siz yarın nerede ___?\" (Siz ertaga qayerda bo'lasizlar?)",opts:["oluyorsunuz", "oldunuz", "olacaksınız", "olursunuz"],ans:2,exp:"ol+acak+sınız = olacaksınız\nSiz uchun: -acak+sınız."},
+  {tense:"Gelecek Zaman",q:"\"Onlar yarın ___.\" (Ular ertaga keladi)",opts:["geliyorlar", "geldiler", "gelecekler", "gelirler"],ans:2,exp:"gel+ecek+ler = gelecekler\nOnlar uchun: -ecek+ler."},
+  {tense:"Gelecek Zaman",q:"\"Yarın sinemaya gideceğim.\" — Bu gap qaysi zamonda?",opts:["Şimdiki Zaman", "Geçmiş Zaman", "Gelecek Zaman", "Geniş Zaman"],ans:2,exp:"git+ecek+im. 'Yarın' + -ecek = gelecek."},
+  {tense:"Gelecek Zaman",q:"\"Ben bu kitabı ___.\" (Men bu kitobni o'qiyman — kelajakda)",opts:["okuyorum", "okudum", "okuyacağım", "okurum"],ans:2,exp:"oku+yacak+ım = okuyacağım\nBen uchun: -acak+ım→-acağım."},
+  {tense:"Gelecek Zaman",q:"\"Sen yarın erken ___.\" (Sen ertaga erta turasan)",opts:["kalkıyorsun", "kalktın", "kalkacaksın", "kalkarsın"],ans:2,exp:"kalk+acak+sın = kalkacaksın\nSen uchun: -acak+sın."},
+  {tense:"Gelecek Zaman",q:"\"O bu evi ___.\" (U bu uyni sotib oladi)",opts:["alıyor", "aldı", "alacak", "alır"],ans:2,exp:"al+acak = alacak\nO uchun: -acak."},
+  {tense:"Gelecek Zaman",q:"\"Ben sana ___.\" (Men senga aytaman — kelajakda)",opts:["söylüyorum", "söyledim", "söyleyeceğim", "söylerim"],ans:2,exp:"söyle+yecek+im = söyleyeceğim\nBen uchun: -yecek+im."},
+  {tense:"Gelecek Zaman",q:"\"Onlar yarın ___.\" (Ular ertaga KELMAYDI)",opts:["gelmiyorlar", "gelmediler", "gelmeyecekler", "gelmezler"],ans:2,exp:"gel+me+yecek+ler = gelmeyecekler\nGelecek inkor."},
+  {tense:"Gelecek Zaman",q:"\"Yarın\" so'zi qaysi zamon uchun belgi?",opts:["Geçmiş Zaman", "Şimdiki Zaman", "Geniş Zaman", "Gelecek Zaman"],ans:3,exp:"'Yarın' (ertaga) gelecek zaman belgisi."},
+  {tense:"Gelecek Zaman",q:"\"Biz bu yaz ___.\" (Biz bu yoz sayohat qilamiz)",opts:["seyahat ediyoruz", "seyahat ettik", "seyahat edeceğiz", "seyahat ederiz"],ans:2,exp:"seyahat et+ecek+iz = seyahat edeceğiz."},
+  {tense:"Gelecek Zaman",q:"\"Ben yarın seni ___.\" (Men ertaga seni kutaman)",opts:["bekliyorum", "bekledim", "bekleyeceğim", "beklerim"],ans:2,exp:"bekle+yecek+im = bekleyeceğim."},
+  {tense:"Gelecek Zaman",q:"\"O yarın bize ___.\" (U ertaga bizga BERMAYDI)",opts:["vermiyor", "vermedi", "vermeyecek", "vermez"],ans:2,exp:"ver+me+yecek = vermeyecek\nO uchun gelecek inkor."},
+  {tense:"Gelecek Zaman",q:"\"Siz bu işi ___.\" (Sizlar ertaga bu ishni qilasizlar)",opts:["yapıyorsunuz", "yaptınız", "yapacaksınız", "yaparsınız"],ans:2,exp:"yap+acak+sınız = yapacaksınız."},
+  {tense:"Gelecek Zaman",q:"\"Onlar bu akşam ___.\" (Ular bu kech uxlaydi)",opts:["uyuyorlar", "uyudular", "uyuyacaklar", "uyurlar"],ans:2,exp:"uyu+yacak+lar = uyuyacaklar."},
+  {tense:"Gelecek Zaman",q:"\"Ben yarın sinemaya gideceğim.\" — To'g'ri tarjima?",opts:["Men kecha kinoteatrga bordim", "Men hozir kinoteatrga ketyapman", "Men ertaga kinoteatrga boraman", "Men har doim kinoteatrga boraman"],ans:2,exp:"gideceğim = gel+ecek+im. 'Yarın'=ertaga."},
+  {tense:"Gelecek Zaman",q:"\"O yarın bana ___.\" (U ertaga menga telefon qiladi)",opts:["telefon ediyor", "telefon etti", "telefon edecek", "telefon eder"],ans:2,exp:"telefon et+ecek = telefon edecek\nO uchun gelecek: -ecek."},
+  {tense:"Gelecek Zaman",q:"\"Sen ertaga ___.\" (Sen ertaga bizga kelasan)",opts:["geliyorsun", "geldin", "geleceksin", "gelirsin"],ans:2,exp:"gel+ecek+sin = geleceksin\nSen uchun gelecek: -ecek+sin."},
+  {tense:"Gelecek Zaman",q:"\"Biz yarın sabah erken ___.\" (Biz ertaga erta turamiz)",opts:["kalkıyoruz", "kalktık", "kalkacağız", "kalkarız"],ans:2,exp:"kalk+acak+ız = kalkacağız."},
+  {tense:"Gelecek Zaman",q:"\"O bu mektubu ___.\" (U bu xatni yozadi — kelajakda)",opts:["yazıyor", "yazdı", "yazacak", "yazar"],ans:2,exp:"yaz+acak = yazacak\nO uchun gelecek."},
+  {tense:"Gelecek Zaman",q:"\"Onlar bu hafta sonu ___.\" (Ular dam olish kunida o'ynaydi)",opts:["oynuyorlar", "oynadılar", "oynayacaklar", "oynarlar"],ans:2,exp:"oyna+yacak+lar = oynayacaklar."},
+  {tense:"Geniş Zaman",q:"\"Ali her gün ___.\" (Ali har kuni yuguradi — odatda)",opts:["koşuyor", "koştu", "koşar", "koşacak"],ans:2,exp:"koş+ar = koşar\nGeniş zamon ODATIY harakat. 'Her gün' belgisi."},
+  {tense:"Geniş Zaman",q:"\"Ben genellikle sabah kahve ___.\" (Men odatda qahva ichaman)",opts:["içiyor", "içtim", "içerim", "içeceğim"],ans:2,exp:"iç+er+im = içerim\n'Genellikle' geniş zamon belgisi."},
+  {tense:"Geniş Zaman",q:"\"O her zaman doğruyu ___.\" (U har doim haqiqatni gapiradi)",opts:["söylüyor", "söyledi", "söyler", "söyleyecek"],ans:2,exp:"söyle+r = söyler\n'Her zaman' geniş zamon belgisi."},
+  {tense:"Geniş Zaman",q:"\"Güneş doğudan ___.\" (Quyosh sharqdan chiqadi)",opts:["doğuyor", "doğdu", "doğar", "doğacak"],ans:2,exp:"doğ+ar = doğar\nGeniş zamon umumiy haqiqatlar uchun."},
+  {tense:"Geniş Zaman",q:"\"Balıklar suda ___.\" (Baliqlar suvda yashaydi)",opts:["yaşıyor", "yaşadı", "yaşar", "yaşayacak"],ans:2,exp:"yaşa+r = yaşar\nUmumiy biologik haqiqat."},
+  {tense:"Geniş Zaman",q:"\"Ben hiç sigara ___.\" (Men hech qachon chekmayman)",opts:["içmiyor", "içmedim", "içmem", "içmeyeceğim"],ans:2,exp:"iç+me+m = içmem\nGeniş zamon inkor 1-şahs: -me+m."},
+  {tense:"Geniş Zaman",q:"\"Her gün\" so'zi qaysi zamon uchun belgi?",opts:["Şimdiki Zaman", "Geçmiş Zaman", "Gelecek Zaman", "Geniş Zaman"],ans:3,exp:"'Her gün' takrorlanuvchi harakat belgisi."},
+  {tense:"Geniş Zaman",q:"\"Çocuklar genellikle ___.\" (Bolalar odatda o'ynaydi)",opts:["oynuyor", "oynadı", "oynar", "oynayacak"],ans:2,exp:"oyna+r = oynar\n'Genellikle' + umumiy xarakter."},
+  {tense:"Geniş Zaman",q:"\"Köpekler ___.\" (Itlar havlaydi — tabiiy xulq)",opts:["havlıyor", "havladı", "havlar", "havlayacak"],ans:2,exp:"havla+r = havlar\nUmumiy haqiqat."},
+  {tense:"Geniş Zaman",q:"\"Onlar her akşam bir araya ___.\" (Ular har kech yig'iladi)",opts:["geliyorlar", "geldiler", "gelirler", "gelecekler"],ans:2,exp:"gel+ir+ler = gelirler\nOnlar uchun geniş zaman: -ir+ler."},
+  {tense:"Şimdiki Zaman",q:"Qaysi gap ŞIMDIKI ZAMONDA?",opts:["Dün çok yürüdüm", "Her sabah kahve içerim", "Yarın İstanbul'a gideceğim", "Şu an müzik dinliyorum"],ans:3,exp:"'Şu an' + '-iyor' = şimdiki zaman."},
+  {tense:"Geçmiş Zaman",q:"Qaysi gap GEÇMIŞ ZAMONDA?",opts:["Ben şu an çalışıyorum", "Her gün koşarım", "Yarın erken kalkacağım", "Dün sinemaya gittim"],ans:3,exp:"'Dün' + '-di'li geçmiş'."},
+  {tense:"Gelecek Zaman",q:"Qaysi gap GELECEK ZAMONDA?",opts:["Ben şu an kitap okuyorum", "Her akşam çay içerim", "Yarın İstanbul'a gideceğim", "Dün eve erken geldim"],ans:2,exp:"'Yarın' + '-ecek' = gelecek zaman."},
+  {tense:"Geniş Zaman",q:"Qaysi gap GENIŞ ZAMONDA?",opts:["Ben şu an çalışıyorum", "Dün sinemaya gittim", "Ben her sabah spor yaparım", "Yarın sana telefon edeceğim"],ans:2,exp:"'Her sabah' + '-ar' = geniş zaman."},
+  {tense:"Geniş Zaman",q:"\"Su yüz derecede ___.\" (Suv 100°C da qaynaydi)",opts:["kaynıyor", "kayndı", "kaynar", "kaynayacak"],ans:2,exp:"kayn+ar = kaynar\nGeniş zamon ILMIY HAQIQAT uchun."}
+],
+  B1:[
+  {tense:"Geniş Zaman",q:"\"Ali her gün spor ___.\" (odatda)",opts:["yapıyor", "yaptı", "yapar", "yapacak"],ans:2,exp:"yap+ar = yapar\nGeniş zamon odatiy. 'Her gün' belgisi."},
+  {tense:"Geniş Zaman",q:"\"Ben genellikle sabah ___.\" (odatda ertalab yuguraman)",opts:["koşuyorum", "koştum", "koşarım", "koşacağım"],ans:2,exp:"koş+ar+ım = koşarım\n'Genellikle' belgisi. Ben uchun: -ar+ım."},
+  {tense:"Geniş Zaman",q:"\"O hiç süt ___.\" (hech qachon ichmaydi)",opts:["içmiyor", "içmez", "içmeyecek", "içmedi"],ans:1,exp:"iç+mez = içmez\nGeniş zamon inkor: -maz/-mez."},
+  {tense:"Geniş Zaman",q:"\"Türkler her sabah çay ___.\" (milliy odat)",opts:["içiyor", "içti", "içer", "içecek"],ans:2,exp:"iç+er = içer\nGeniş zamon milliy odatlar uchun."},
+  {tense:"Geniş Zaman",q:"\"O her hafta kitap ___.\" (har hafta o'qiydi)",opts:["okuyordu", "okudu", "okur", "okuyacak"],ans:2,exp:"oku+r = okur\n'Her hafta' belgisi."},
+  {tense:"Geniş Zaman",q:"\"Ben hiç yalan ___.\" (hech qachon gapirimaydi — inkor)",opts:["söylemiyorum", "söylemedim", "söylemem", "söylemeyeceğim"],ans:2,exp:"söyle+me+m = söylemem\nGeniş inkor 1-şahs: -me+m."},
+  {tense:"Geniş Zaman",q:"\"Sen ne zaman uyursun?\" — \"Ben genellikle gece 11'de ___.\"",opts:["uyuyorum", "uyudum", "uyurum", "uyuyacağım"],ans:2,exp:"uyu+r+um = uyurum\nOdatiy vaqt → geniş zomon."},
+  {tense:"Geniş Zaman",q:"\"O her zaman geç ___.\" (har doim kech keladi)",opts:["geliyor", "geldi", "gelir", "gelecek"],ans:2,exp:"gel+ir = gelir\n'Her zaman' belgisi."},
+  {tense:"Geniş Zaman",q:"\"Biz hafta sonları sinemaya ___.\" (boramiz odatda)",opts:["gidiyoruz", "gittik", "gideriz", "gideceğiz"],ans:2,exp:"git+er+iz = gideriz\nBiz uchun geniş zomon: -er+iz."},
+  {tense:"Geniş Zaman",q:"\"Siz sabahları ne içersiniz?\" — Bu qaysi zamon?",opts:["Şimdiki Zaman", "Geçmiş Zaman", "Gelecek Zaman", "Geniş Zaman"],ans:3,exp:"iç+er+siniz = içersiniz\nGeniş zamon savol."},
+  {tense:"Geniş Zaman",q:"\"Onlar her yaz tatile ___.\" (har yoz boradı)",opts:["gidiyorlar", "gittiler", "giderler", "gidecekler"],ans:2,exp:"git+er+ler = giderler\nOnlar uchun geniş zomon."},
+  {tense:"Geniş Zaman",q:"\"Güneş doğu'dan ___.\" (sharqdan chiqadi)",opts:["doğuyor", "doğdu", "doğar", "doğacak"],ans:2,exp:"doğ+ar = doğar\nGeniş zomon umumiy haqiqat."},
+  {tense:"Geniş Zaman",q:"\"Su yüz derecede ___.\" (yuz darajada qaynaydi)",opts:["kaynıyor", "kayndı", "kaynar", "kaynayacak"],ans:2,exp:"kayn+ar = kaynar\nIlmiy haqiqat → geniş zomon."},
+  {tense:"Geniş Zaman",q:"\"Türkler çok misafirperver olur.\" — Bu gapda nima?",opts:["Hozirgi holat", "O'tgan voqea", "Umumiy milliy xarakter", "Kelajak reja"],ans:2,exp:"Geniş zaman milliy va umumiy xarakter uchun."},
+  {tense:"Geniş Zaman",q:"\"O hiç yalan ___.\" (hech qachon gapirimaydi)",opts:["söylemiyor", "söylemedi", "söylemez", "söylemeyecek"],ans:2,exp:"söyle+mez = söylemez\nGeniş inkor. 'Hiç' belgisi."},
+  {tense:"Geniş Zaman",q:"\"Ben her akşam kitap ___.\" (har kech o'qiyman)",opts:["okuyorum", "okudum", "okurum", "okuyacağım"],ans:2,exp:"oku+r+um = okurum\nBen uchun geniş zomon."},
+  {tense:"Geniş Zaman",q:"\"Sen sabahları kahve içer misin?\" — \"Evet, ___.\"",opts:["içiyorum", "içtim", "içerim", "içeceğim"],ans:2,exp:"iç+er+im = içerim\nOdatiy harakat savoliga geniş zomon bilan javob."},
+  {tense:"Geniş Zaman",q:"\"O her gün erken ___.\" (har kuni erta turadi)",opts:["kalkıyor", "kalktı", "kalkar", "kalkacak"],ans:2,exp:"kalk+ar = kalkar\n'Her gün' belgisi."},
+  {tense:"Geniş Zaman",q:"Geniş zamon va şimdiki zamonning TO'G'RI juftini tanlang:",opts:["\"Her gün koşuyorum\" / \"Şu an koşarım\"", "\"Her gün koşarım\" / \"Şu an koşuyorum\"", "\"Her gün koştum\" / \"Şu an koşacağım\"", "\"Her gün koşacağım\" / \"Şu an koştum\""],ans:1,exp:"Geniş (koşarım) = odatiy.\nŞimdiki (koşuyorum) = hozirgi davomli."},
+  {tense:"Geniş Zaman",q:"\"Ben her zaman doğruyu ___.\" (har doim gapiraman)",opts:["söylüyorum", "söyledim", "söylerim", "söyleyeceğim"],ans:2,exp:"söyle+r+im = söylerim\nBen uchun geniş zomon."},
+  {tense:"Geniş Zaman",q:"\"Balıklar suda yaşar.\" — Bu gap qaysi zamon?",opts:["Şimdiki Zaman", "Geçmiş Zaman", "Gelecek Zaman", "Geniş Zaman"],ans:3,exp:"yaşa+r = yaşar. Umumiy haqiqat."},
+  {tense:"Geniş Zaman",q:"\"Onlar hiç geç ___.\" (hech qachon kech kelmaydi)",opts:["gelmiyor", "gelmedi", "gelmez", "gelmeyecek"],ans:2,exp:"gel+mez = gelmez\nGeniş inkor."},
+  {tense:"Geniş Zaman",q:"\"Biz her yıl yurt dışına ___.\" (har yili chet elga boramiz)",opts:["gidiyoruz", "gittik", "gideriz", "gideceğiz"],ans:2,exp:"git+er+iz = gideriz\nBiz uchun geniş zomon."},
+  {tense:"Geniş Zaman",q:"\"Ben hiç et ___.\" (hech qachon yemayman)",opts:["yemiyorum", "yemedim", "yemem", "yemeyeceğim"],ans:2,exp:"ye+me+m = yemem\nGeniş inkor 1-şahs."},
+  {tense:"Geniş Zaman",q:"\"Ali sabahları erken kalkar.\" — To'g'ri tarjima?",opts:["Ali kecha erta turdi", "Ali hozir erta turyapti", "Ali ertalab erta turmaydi", "Ali ertalablari erta turadi (odat)"],ans:3,exp:"kalk+ar = kalkar. Odatiy harakat."},
+  {tense:"Geniş Zaman",q:"\"Ben genellikle 8'de ___.\" (odatda soat 8 da uyg'onaman)",opts:["uyanıyorum", "uyandım", "uyanırım", "uyanacağım"],ans:2,exp:"uyan+ır+ım = uyanırım\nBen uchun geniş zomon: -ır+ım."},
+  {tense:"Geniş Zaman",q:"\"Su sıfır derecede ___.\" (nol darajada muzlaydi)",opts:["donuyor", "dondu", "donar", "donacak"],ans:2,exp:"don+ar = donar\nIlmiy haqiqat → geniş zamon."},
+  {tense:"Geniş Zaman",q:"\"Çocuklar her gün okula ___.\" (har kuni boradı)",opts:["gidiyor", "gitti", "gider", "gidecek"],ans:2,exp:"git+er = gider\nUmumiy + 'Her gün'."},
+  {tense:"Geniş Zaman",q:"\"Ben her sabah saat 7'de uyanırım.\" — To'g'ri tarjima?",opts:["Men har ertalab soat 7 da uyg'onaman (odat)", "Men hozir uyg'onayapman", "Men kecha uyg'ondim", "Men ertaga uyg'onaman"],ans:0,exp:"uyan+ır+ım. Geniş zamon odatiy harakat."},
+  {tense:"Geniş Zaman",q:"\"Geniş zaman\" nima uchun ishlatiladi?",opts:["Faqat hozirgi davomli harakat", "Odatiy, takrorlanuvchi va umumiy haqiqat uchun", "Faqat o'tgan voqealar", "Faqat kelajak rejalar"],ans:1,exp:"Geniş zamon: odat + umumiy haqiqat + milliy xarakter."},
+  {tense:"Miş'li Geçmiş",q:"\"Türkiye çok güzelmiş!\" — Bu gap nimani anglatadi?",opts:["Turkiya chiroyli bo'ladi", "Turkiya chiroyli ekan (ko'rganim yo'q)", "Turkiya chiroylidi hozir", "Turkiya chiroyli bo'lyapti"],ans:1,exp:"-miş = ESHITILGAN yoki TAXMIN QILINGAN ma'lumot."},
+  {tense:"Miş'li Geçmiş",q:"\"Ali dün buraya gelmiş.\" — So'zlovchi buni qanday bilgan?",opts:["O'zi ko'rgan", "Hali bo'lmagan", "O'zi ko'rmagan, eshitgan yoki keyin bilib olgan", "Aniq biladi"],ans:2,exp:"-miş'li geçmiş: voqeani eshitgan yoki keyinroq bilib olgan."},
+  {tense:"Miş'li Geçmiş",q:"\"O dün gece gelmiş, ama ben bilmiyordum.\"",opts:["geldi", "geliyordu", "gelmiş", "gelecekti"],ans:2,exp:"gel+miş = gelmiş\nSo'zlovchi KEYINROQ bilib olgan."},
+  {tense:"Miş'li Geçmiş",q:"\"O çok yorulmuş.\" — Nimani anglatadi?",opts:["U charchagan (o'zi aytdi)", "U charchagan ko'rinadi", "U ertaga charchaydi", "U hech qachon charchamadi"],ans:1,exp:"-miş ko'rinadigan belgi yoki taxmin uchun ham."},
+  {tense:"Miş'li Geçmiş",q:"\"Annem de genç vaktinde çok güzelmiş.\" — Kim qanday biladi?",opts:["O'zi ko'rgan", "Foto yoki oila hikoyalaridan", "Taxmin qilyapti", "Yolg'on gapiryapti"],ans:1,exp:"Ona yosh bo'lganda so'zlovchi tug'ilmagan.\n-miş = boshqalardan bilgan."},
+  {tense:"Miş'li Geçmiş",q:"\"Dün trafik çok kötüymüş.\" — Kim buni aytadi?",opts:["Tiqilinchda bo'lgan", "Uyida o'tirib eshitgan", "Trafik haqida reja qilayotgan", "Kecha tiqilinchda qolgan"],ans:1,exp:"-miş = eshitilgan xabar."},
+  {tense:"Miş'li Geçmiş",q:"Ertak va afsonalarda qaysi zamon?",opts:["Şimdiki (-iyor)", "Gelecek (-ecek)", "-miş'li geçmiş (-miş)", "Geniş (-ir)"],ans:2,exp:"Ertaklarda '-miş': xayoliy voqealar.\n'Bir varmış, bir yokmuş...'"},
+  {tense:"Miş'li Geçmiş",q:"\"Bir varmış, bir yokmuş...\" — Qaysi zamon?",opts:["Şimdiki Zaman", "Geçmiş Zaman (-di)", "Geniş Zaman", "-miş'li geçmiş"],ans:3,exp:"Ertak tili: -miş'li geçmiş."},
+  {tense:"Miş'li Geçmiş",q:"\"Ali çok çalışmış.\" — To'g'ri tarjima?",opts:["Ali ko'p ishlaydi", "Ali ko'p ishlagan ekan (so'zlovchi ko'rmagan)", "Ali ko'p ishlaydi (odatda)", "Ali ko'p ishladi (o'zi ko'rdi)"],ans:1,exp:"çalış+mış. -miş = ko'rmasdan bilib olgan."},
+  {tense:"Miş'li Geçmiş",q:"\"Ben geldim.\" va \"Ben gelmişim.\" orasidagi farq:",opts:["Farq yo'q", "Geldim: o'zi ko'rdi; Gelmişim: xulosa/keyin bildi", "Geldim: o'tgan; Gelmişim: kelajak", "Geldim: rasmiy"],ans:1,exp:"geldim = men o'zim bildim.\ngelmişim = xulosa: kelgan ekanman."},
+  {tense:"Miş'li Geçmiş",q:"Qaysi gapda \"eshitilgan xabar\" bor?",opts:["Ali dün erken kalktı", "Dün trafik çok kötüymüş", "Hava yarın güzel olacak", "Ben her sabah kahve içerim"],ans:1,exp:"\"kötüymüş\" = -miş'li geçmiş → eshitilgan xabar."},
+  {tense:"Miş'li Geçmiş",q:"\"O saat 3'te gitmiş.\" — Bu gapda so'zlovchi...",opts:["o'zi ko'rgan", "keyin bilib olgan", "taxmin qilayotgan", "kutayotgan"],ans:1,exp:"-miş → so'zlovchi ko'rmasdan bilib olgan."},
+  {tense:"Miş'li Geçmiş",q:"\"Sen de gelmişsin.\" — Tarjimasi?",opts:["Sen kelmadingsa", "Sen kelasan", "Sen ham kelgan ekansan (so'zlovchi ko'rmagan)", "Sen kelmoqdasan"],ans:2,exp:"gel+miş+sin = gelmişsin\nSen uchun -miş'li geçmiş."},
+  {tense:"Miş'li Geçmiş",q:"\"Biz de gelmişiz.\" — Qaysi zamon?",opts:["Şimdiki Zaman", "Geçmiş Zaman (-di)", "Geniş Zaman", "-miş'li geçmiş"],ans:3,exp:"gel+miş+iz = gelmişiz."},
+  {tense:"Miş'li Geçmiş",q:"\"Onlar da gelmişler.\" — To'g'ri ma'nosi?",opts:["Ular kelmaydi", "Ular kelgan ekan (so'zlovchi ko'rmagan)", "Ular keladi", "Ular odatda keladi"],ans:1,exp:"gel+miş+ler = gelmişler."},
+  {tense:"Miş'li Geçmiş",q:"\"O gitmemiş.\" — Tarjimasi?",opts:["U ketadi", "U ketmagan ekan", "U ketayotgani yo'q", "U ketmaydi odatda"],ans:1,exp:"git+me+miş = gitmemiş\n-miş inkor."},
+  {tense:"Miş'li Geçmiş",q:"\"Hava çok soğukmuş!\" — Kim aytadi?",opts:["Ko'chada his qilgan", "Termometrga qarab turgan", "Uyida o'tirib, boshqalardan eshitgan", "Ertangi havo haqida"],ans:2,exp:"-miş = o'zi sezmagan, eshitgan."},
+  {tense:"Miş'li Geçmiş",q:"-di'li va -miş'li geçmiş orasidagi farq:",opts:["Ikkalasi bir xil", "-di: o'zi ko'rgan; -miş: eshitgan/keyin bilgan", "-di: kelajak; -miş: hozir", "-di: og'zaki; -miş: yozma"],ans:1,exp:"-di: o'zi ko'rgan.\n-miş: ko'rmasdan, eshitgan."},
+  {tense:"Miş'li Geçmiş",q:"Qaysi gapda so'zlovchi voqeani O'ZI KO'RMAGAN?",opts:["Bugün markete gittim", "Ben saat 8'de uyandım", "Dün gece deprem olmuş", "Ali dün buraya geldi"],ans:2,exp:"\"olmuş\": so'zlovchi zilzilani uyquda sezmasdan bilgan."},
+  {tense:"Miş'li Geçmiş",q:"\"Ali'nin saçları uzamış.\" — To'g'ri ma'nosi?",opts:["Ali sochini o'stirmoqchi", "Ali sochi o'smagan", "Ali sochi o'sgan (avval ko'rilmagan)", "Ali sochi o'sgan ekan (hozir xulosa)"],ans:3,exp:"uza+mış = uzamış\n-miş: o'zgarishni hozir ko'rib xulosa."},
+  {tense:"Miş'li Geçmiş",q:"\"O çok değişmiş.\" — To'g'ri ma'nosi?",opts:["U o'zgaradi", "U o'zgardi (o'zi ko'rdi)", "U o'zgargan ekan (avval ko'rilmagan)", "U o'zgarmoqda"],ans:2,exp:"değiş+miş. Uzoq ko'rmagandan xulosa."},
+  {tense:"Miş'li Geçmiş",q:"\"Ben uyumuşum.\" — Tarjimasi?",opts:["Men uxlayman", "Men uxladim", "Men uxlab qolgan ekanman", "Men uxlamoqdaman"],ans:2,exp:"uyu+muş+um = uyumuşum\nXulosa: o'zim bilmasdim, uxlab qolgan ekanman."},
+  {tense:"Miş'li Geçmiş",q:"\"Türkiye'de deprem olmuş.\" — Xabar qayerdan?",opts:["O'zi his qilgan", "TV yoki boshqalardan eshitilgan", "Taxmin", "Kelajak"],ans:1,exp:"-miş: media yoki boshqa odamlar orqali."},
+  {tense:"Miş'li Geçmiş",q:"\"Sen çok büyümüşsün!\" — Kim aytadi?",opts:["Har kuni ko'rgan odam", "Uzoq ko'rmasdan uchrashadigan odam", "Har doim birga bo'lgan", "Hali bilmaydigan"],ans:1,exp:"büyü+müş+sün. -miş: uzoq ko'rmasdan o'zgarishni sezdi."},
+  {tense:"Miş'li Geçmiş",q:"\"O kitabı okumuş.\" — To'g'ri ma'nosi?",opts:["U o'qiydi", "U o'qidi (o'zi ko'rdi)", "U o'qigan (so'zlovchi ko'rmasdan bilib oldi)", "U o'qiydi odatda"],ans:2,exp:"oku+muş. -miş: ko'rmasdan bilib olgan."},
+  {tense:"Miş'li Geçmiş",q:"\"Onlar Türkiye'ye gitmişler.\" — Tarjimasi?",opts:["Ular boradi", "Ular borgan ekan (so'zlovchi ko'rmagan)", "Ular odatda boradi", "Ular hozir boryapti"],ans:1,exp:"git+miş+ler. Onlar uchun -miş'li geçmiş."},
+  {tense:"Miş'li Geçmiş",q:"\"Ali bugün gelmemiş.\" — Tarjimasi?",opts:["Ali kelmaydi", "Ali kelmagan ekan (so'zlovchi ko'rmagan)", "Ali kelmayapti", "Ali kelmaydi odatda"],ans:1,exp:"gel+me+miş. -miş inkor: birovdan eshitgan."},
+  {tense:"Miş'li Geçmiş",q:"\"Siz de gelmiş misiniz?\" — Qaysi zamonli savol?",opts:["Şimdiki", "Geçmiş (-di)", "Geniş", "-miş'li geçmiş"],ans:3,exp:"gel+miş+mi+siniz. -miş'li geçmiş savol."},
+  {tense:"Miş'li Geçmiş",q:"\"Evet, geldim.\" va \"Evet, gelmişim.\" — Qaysi qaysi ma'no?",opts:["Ikkalasi bir xil", "Geldim: o'zim bildim; Gelmişim: xulosa/keyin esladim", "Geldim: kecha; Gelmişim: bugun", "Farq ahamiyatsiz"],ans:1,exp:"geldim = aniq bildim.\ngelmişim = xulosa qilayotganman."},
+  {tense:"Miş'li Geçmiş",q:"\"O çok konuşmuş.\" — Eng to'g'ri vaziyat?",opts:["U bilan birga o'tirgan", "Keyin boshqalardan eshitgan", "Gapni eshitmagan", "Taxmin qilayotgan"],ans:1,exp:"konuş+muş. -miş: ko'rmasdan bilib olgan."},
+  {tense:"Geçmiş Zaman",q:"\"Ben dün sinemaya ___.\" (BORMADIM)",opts:["gitmiyorum", "gitmeyeceğim", "gitmedim", "gitmem"],ans:2,exp:"git+me+di+m = gitmedim\nGeçmiş inkor."},
+  {tense:"Gelecek Zaman",q:"\"O yarın okula ___.\" (BORMAYDI)",opts:["gitmedi", "gitmiyor", "gitmeyecek", "gitmez"],ans:2,exp:"git+me+yecek = gitmeyecek\nGelecek inkor."},
+  {tense:"Şimdiki Zaman",q:"\"Ben şu an ___.\" (gapirayotganim yo'q)",opts:["konuşmadım", "konuşmuyorum", "konuşmayacağım", "konuşmam"],ans:1,exp:"konuş+mu+yor+um = konuşmuyorum\nŞimdiki inkor."},
+  {tense:"Geniş Zaman",q:"\"O hiç alkol ___.\" (ichmaydi)",opts:["içmiyor", "içmedi", "içmez", "içmeyecek"],ans:2,exp:"iç+mez = içmez\nGeniş inkor: -maz/-mez."},
+  {tense:"Geçmiş Zaman",q:"\"Biz dün okula ___.\" (BORMAGANMIZ)",opts:["gitmiyor", "gitmeyecek", "gitmedik", "gitmeyiz"],ans:2,exp:"git+me+di+k = gitmedik\nBiz uchun geçmiş inkor."},
+  {tense:"Gelecek Zaman",q:"\"Ben yarın sana ___.\" (zang URMAYMAN)",opts:["telefon etmiyorum", "telefon etmedim", "telefon etmeyeceğim", "telefon etmem"],ans:2,exp:"telefon et+me+yeceğ+im\nGelecek inkor."},
+  {tense:"Şimdiki Zaman",q:"\"Onlar şu an ___.\" (O'YNAMAYAPTI)",opts:["oynamadılar", "oynamıyorlar", "oynamayacaklar", "oynamazlar"],ans:1,exp:"oyna+mı+yor+lar = oynamıyorlar\nŞimdiki inkor onlar."},
+  {tense:"Geniş Zaman",q:"\"Sen hiç yurt dışına ___?\" (hech qachon bormaysanmi?)",opts:["gitmiyor musun", "gitmedin mi", "gitmez misin", "gitmeyecek misin"],ans:2,exp:"git+mez+mi+sin = gitmez misin?\nGeniş inkor savol."},
+  {tense:"Geçmiş Zaman",q:"\"Siz dün bize ___?\" (BORMAGANMISIZLAR?)",opts:["gitmiyorsunuz", "gitmeyeceksiniz", "gitmediniz mi", "gitmezsiniz"],ans:2,exp:"git+me+di+niz+mi\nSiz uchun geçmiş inkor savol."},
+  {tense:"Gelecek Zaman",q:"\"Biz bu hafta ___.\" (UCHRASHMAYAPMIZ)",opts:["buluşmuyoruz", "buluşmadık", "buluşmayacağız", "buluşmayız"],ans:2,exp:"buluş+ma+yacak+ız\nBiz uchun gelecek inkor."},
+  {tense:"Miş'li Geçmiş",q:"\"O gitmemiş.\" va \"O gitmedi.\" — Farqi?",opts:["Farq yo'q", "Gitmemiş: ko'rmasdan; Gitmedi: o'zi ko'rgan", "Gitmemiş: hozir; Gitmedi: kecha", "Biri rasmiy"],ans:1,exp:"-miş inkor: ko'rmasdan bilib oldi.\n-di inkor: o'zi ko'rdi."},
+  {tense:"Geniş Zaman",q:"\"Ben sabahları çay ___.\" (ichmaydi)",opts:["içmiyorum", "içmedim", "içmem", "içmeyeceğim"],ans:2,exp:"iç+me+m = içmem\nGeniş inkor 1-şahs."},
+  {tense:"Şimdiki Zaman",q:"\"O şu an ders ___.\" (dars O'QIYAPTI — tasdiq)",opts:["çalışmıyor", "çalışmadı", "çalışıyor", "çalışmayacak"],ans:2,exp:"çalış+ıyor. Tasdiq şimdiki."},
+  {tense:"Geçmiş Zaman",q:"\"Ben bu filmi ___.\" (KO'RMADIM)",opts:["görmüyorum", "görmeyeceğim", "görmedim", "görmem"],ans:2,exp:"gör+me+di+m = görmedim."},
+  {tense:"Gelecek Zaman",q:"\"O bu işi ___.\" (QILMAYDI — kelajakda)",opts:["yapmıyor", "yapmadı", "yapmayacak", "yapmaz"],ans:2,exp:"yap+ma+yacak\nO uchun gelecek inkor."},
+  {tense:"Geniş Zaman",q:"\"Türkler çay ___.\" (ichadi — milliy odat)",opts:["içiyor", "içti", "içer", "içecek"],ans:2,exp:"iç+er = içer\nGeniş zomon milliy odat."},
+  {tense:"Geniş Zaman",q:"\"Siz her gün spor yapar mısınız?\" — \"Hayır, ___.\"",opts:["yapmıyorum", "yapmadım", "yapmam", "yapmayacağım"],ans:2,exp:"yap+ma+m = yapmam\nGeniş inkor."},
+  {tense:"Şimdiki Zaman",q:"\"Ben şu an dışarıda ___.\" (tashqarida emasman)",opts:["değildim", "değilim", "olmayacağım", "olmam"],ans:1,exp:"değil+im = değilim\nŞimdiki inkor ot-predikat."},
+  {tense:"Geniş Zaman",q:"\"Ben hiç spor ___.\" (hech qachon qilmayman)",opts:["yapmıyorum", "yapmadım", "yapmam", "yapmayacağım"],ans:2,exp:"yap+ma+m = yapmam."},
+  {tense:"Miş'li Geçmiş",q:"\"Ali neredeymiş?\" — Bu savol nimani anglatadi?",opts:["Ali qayerda? (hozir)", "Ali qayerda bo'lgan ekan? (ko'rmasdan so'rayapti)", "Ali qayerda edi? (o'zi ko'rgan)", "Ali qayerda bo'ladi?"],ans:1,exp:"-miş savol: ko'rmasdan, birovdan eshitib so'rayapti."},
+  {tense:"Geniş Zaman",q:"\"Onlar hiç yalan ___.\" (hech qachon gapirimaydi)",opts:["söylemiyorlar", "söylemediler", "söylemezler", "söylemeyecekler"],ans:2,exp:"söyle+mez+ler = söylemezler\nOnlar uchun geniş inkor."},
+  {tense:"Şimdiki Zaman",q:"\"O şu an bize ___.\" (qarayotgani yo'q)",opts:["bakmadı", "bakmayacak", "bakmıyor", "bakmaz"],ans:2,exp:"bak+mı+yor = bakmıyor\nŞimdiki inkor."},
+  {tense:"Geçmiş Zaman",q:"\"Sen bunu bana ___.\" (AYTMADING)",opts:["söylemiyorsun", "söylemeyeceksin", "söylemedin", "söylemezsin"],ans:2,exp:"söyle+me+di+n\nSen uchun geçmiş inkor."},
+  {tense:"Geniş Zaman",q:"\"Ben her sabah erken ___.\" (erta TURMAYMAN)",opts:["kalkmıyorum", "kalkmadım", "kalkmam", "kalkmayacağım"],ans:2,exp:"kalk+ma+m = kalkmam."},
+  {tense:"Geniş Zaman",q:"\"Su yüz derecede kaynar.\" — Nima uchun geniş zamon?",opts:["Hozir qaynayapti", "O'tgan voqea", "Har doim, o'zgarmaydigan haqiqat", "Ertaga qaynaydi"],ans:2,exp:"Umumiy haqiqat → geniş zamon."},
+  {tense:"Miş'li Geçmiş",q:"\"Fatma'nın saçları uzamış.\" — To'g'ri tushunish?",opts:["Sochi o'stiradi", "Sochi o'sgan (avval ko'rmasdan, hozir xulosa)", "Sochi o'smaydi", "Sochi o'sgan (o'zi aytdi)"],ans:1,exp:"uza+mış. -miş ko'rish orqali xulosa."},
+  {tense:"Geniş Zaman",q:"\"Ben sigara ___.\" (chekmaydi — hech qachon)",opts:["içmiyorum", "içmedim", "içmem", "içmeyeceğim"],ans:2,exp:"iç+me+m = içmem\nGeniş inkor: umuman."},
+  {tense:"Miş'li Geçmiş",q:"\"Deprem olmuş!\" — Xabar qayerdan?",opts:["O'zi his qilgan", "TV/radio orqali eshitilgan", "Taxmin", "O'zi ko'rgan"],ans:1,exp:"-miş: eshitilgan xabar."},
+  {tense:"Geniş Zaman",q:"\"Onlar hiç et yemez.\" — To'g'ri tarjima?",opts:["Hozir yemayotir", "Kecha yemadi", "Hech qachon yemaydi (odat)", "Ertaga yemaydi"],ans:2,exp:"ye+mez. Geniş inkor: umuman odat."},
+  {tense:"Miş'li Geçmiş",q:"\"Ali bugün gelmemiş.\" — So'zlovchi...",opts:["Ali kelganini o'zi ko'rgan", "Ali kelmaganini birovdan eshitgan", "Ali kelishini kutayotgan", "Taxmin qilmayapti"],ans:1,exp:"gel+me+miş. -miş inkor: ko'rmasdan bilib olgan."},
+  {tense:"Geniş Zaman",q:"\"Ben her gün kahvaltı yaparım.\" — Nimani anglatadi?",opts:["Hozir non yeyapman", "Kecha yedim", "Har kuni ertalab yeyman (odat)", "Ertaga yeyman"],ans:2,exp:"yap+ar+ım. 'Her gün' + geniş = odat."},
+  {tense:"Miş'li Geçmiş",q:"\"Hava güzelmiş!\" — Kim aytadi?",opts:["Tashqarida turgan", "Uyida boshqalardan eshitgan", "Ertangi havo haqida", "Kecha ob-havo yaxshi edi"],ans:1,exp:"-miş: boshqalardan eshitgan."},
+  {tense:"Geniş Zaman",q:"\"Ben her sabah saat 7'de uyanırım.\" — Tarjimasi?",opts:["Har ertalab soat 7 da uyg'onaman (odat)", "Hozir uyg'onayapman", "Kecha uyg'ondim", "Ertaga uyg'onaman"],ans:0,exp:"uyan+ır+ım. Geniş zamon odatiy."},
+  {tense:"Miş'li Geçmiş",q:"\"O film çok iyiymiş!\" — To'g'ri ma'nosi?",opts:["O'zi ko'rdi, yaxshi dedi", "Boshqalardan eshitgan: yaxshi ekan", "Kelajakda yaxshi bo'ladi", "Hozir ko'rmoqda"],ans:1,exp:"-miş: ko'rmasdan eshitgan."},
+  {tense:"Geniş Zaman",q:"\"Çocuklar ağlar.\" — Nimani anglatadi?",opts:["Hozir yig'layotir", "Kecha yig'ladi", "Ertaga yig'laydi", "Umumiy xarakter: yig'laydi"],ans:3,exp:"ağla+r. Geniş zamon umumiy xarakter."},
+  {tense:"Miş'li Geçmiş",q:"\"Sen de gitmiş misin?\" — Nimani so'rayapti?",opts:["Sen ketasan", "Sen ketganmisan (ko'rmasdan so'rayapti)", "Sen ketdingmi", "Sen ketyapsanmi"],ans:1,exp:"-miş savol: ko'rmasdan tekshiryapti."},
+  {tense:"Geniş Zaman",q:"\"Ben her sabah spor yapMAM.\" — Qaysi shakl?",opts:["Şimdiki inkor", "Geçmiş inkor", "Geniş inkor 1-şahs", "Gelecek inkor"],ans:2,exp:"yap+ma+m. Geniş inkor 1-şahs: -ma+m."},
+  {tense:"Miş'li Geçmiş",q:"'-miş' qo'shimchasining 3 asosiy ishlatilishi:",opts:["Faqat eshitilgan xabar", "Ertak va eshitilgan xabarda", "Eshitilgan + ko'rish xulosa + ertaklar", "Faqat ertaklar"],ans:2,exp:"3 holat: 1)Eshitilgan xabar 2)Ko'rish xulosa 3)Ertak tili."},
+  {tense:"Geniş Zaman",q:"Geniş zamon ISHLATILMAYDIGAN holat:",opts:["Odatiy harakat", "Ilmiy haqiqat", "HOZIR sodir bo'layotgan harakat", "Milliy odat"],ans:2,exp:"Hozirgi davomli → şimdiki zaman (-iyor).\nGeniş zaman hozirgiga emas."},
+  {tense:"Geniş Zaman",q:"\"Ben her akşam 10'da ___.\" (yotaman — odatda)",opts:["yatıyorum", "yattım", "yatarım", "yatacağım"],ans:2,exp:"yat+ar+ım = yatarım\nOdatiy vaqt → geniş zomon. Ben uchun: -ar+ım."}
+],
+  B2:[
+  {tense:"O'tgan davomli zamon",q:"\"Siz geldiğinizde ben ___.\" (uxlayotgan edim)",opts:["uyudum", "uyuyordum", "uyuyacaktım", "uyumuştum"],ans:1,exp:"uyu+yor+du+m = uyuyordum\n-iyor+-du = O'TGAN DAVOMLI."},
+  {tense:"O'tgan davomli zamon",q:"\"Ben uyurken telefon ___.\" (jiringladi)",opts:["çaldı", "çalıyordu", "çalacaktı", "çalmıştı"],ans:0,exp:"çal+dı = çaldı\nQisqa to'satdan harakat → -dı."},
+  {tense:"O'tgan davomli zamon",q:"\"Ben ders çalışırken o müzik ___.\" (tinglayotgan edi)",opts:["müzik dinledi", "müzik dinliyordu", "müzik dinleyecekti", "müzik dinlemişti"],ans:1,exp:"dinle+yor+du. Parallel davomli harakat."},
+  {tense:"O'tgan davomli zamon",q:"\"Biz konuşurken o ___.\" (uxlayotgan edi)",opts:["uyudu", "uyuyordu", "uyumuştu", "uyuyacaktı"],ans:1,exp:"uyu+yor+du. Parallel davomli."},
+  {tense:"O'tgan davomli zamon",q:"\"Çocukken her yaz denize ___.\" (borardim)",opts:["gidiyorum", "gittim", "giderdim", "gideceğim"],ans:2,exp:"git+er+di+m = giderdim\nGeniş+-di = o'tmishdagi odat."},
+  {tense:"O'tgan davomli zamon",q:"\"Küçükken her akşam masallar ___.\" (o'qirdim)",opts:["okuyorum", "okudum", "okurdum", "okuyacağım"],ans:2,exp:"oku+r+du+m = okurdum\no'tmishdagi takrorlanuvchi odat."},
+  {tense:"O'tgan davomli zamon",q:"\"O her gün buraya ___.\" (kelar edi)",opts:["geliyor", "geldi", "gelirdi", "gelecek"],ans:2,exp:"gel+ir+di = gelirdi\n-ir+-di = o'tgan davomli/odatiy."},
+  {tense:"O'tgan davomli zamon",q:"\"Ben yatarken o bağırdı.\" — Ikki harakatni ta'rifla:",opts:["Ikkalasi qisqa", "Ikkalasi davomli", "Yatmak—davomli, Bağırmak—qisqa/to'satdan", "Yatmak—qisqa, Bağırmak—davomli"],ans:2,exp:"yatmak=davomli→-iyordu.\nbağırmak=qisqa→-dı."},
+  {tense:"O'tgan davomli zamon",q:"\"Ben her sabah saat 7'de kalkardım.\" — Nimani anglatadi?",opts:["Har ertalab turaman (hozir)", "Har ertalab turardim (o'tmish odat, endi yo'q)", "Kecha turdim", "Ertaga turaman"],ans:1,exp:"kalk+ar+dı+m = kalkardım\no'tmishdagi takrorlanuvchi odat."},
+  {tense:"O'tgan davomli zamon",q:"\"O seyahat ederdi.\" — To'g'ri ma'nosi?",opts:["Sayohat qilyapti", "Sayohat qilardi (o'tmishda odatda)", "Bir marta qildi", "Kelajakda qiladi"],ans:1,exp:"seyahat et+er+di = ederdi\no'tmishdagi odatiy."},
+  {tense:"O'tgan davomli zamon",q:"\"O konuşurken ben ___.\" (chiqib ketdim)",opts:["çıktım", "çıkıyordum", "çıkacaktım", "çıkmıştım"],ans:0,exp:"çık+tı+m = çıktım\nQisqa to'satdan → -tım."},
+  {tense:"O'tgan davomli zamon",q:"\"Ben küçükken her gece ___.\" (kitob o'qirdim)",opts:["kitap okuyorum", "kitap okudum", "kitap okurdum", "kitap okuyacağım"],ans:2,exp:"oku+r+du+m = okurdum\no'tmishdagi takrorlanuvchi."},
+  {tense:"O'tgan davomli zamon",q:"\"O her hafta bize gelirdi.\" — Tarjimasi?",opts:["Har hafta keladi", "Har hafta kelar edi (o'tmish odat)", "Kecha keldi", "Ertaga keladi"],ans:1,exp:"gel+ir+di = gelirdi\no'tmishdagi odat."},
+  {tense:"O'tgan davomli zamon",q:"\"Yağmur yağarken ben uyuyordum.\" — Tahlil:",opts:["Ikkalasi -ıyordu", "Yağmur—-ıyordu, Men—-dım", "Yağmur—-dı, Men—uyuyordum", "Ikkalasi -dı"],ans:2,exp:"Yağmur=fon davomli→yağıyordu.\nMen uyumak=davomli→uyuyordum."},
+  {tense:"O'tgan davomli zamon",q:"\"Sen neredeydin?\" va \"Sen nerede olurdun?\" — Farqi?",opts:["Farq yo'q", "Neredeydin: bir vaqtdagi holat; Olurdun: o'tmish odatiy", "Neredeydin: o'tgan; Olurdun: kelajak", "Biri rasmiy"],ans:1,exp:"neredeydin = bir vaqtdagi holat.\nolurdun = odatda qayerda bo'larding."},
+  {tense:"O'tgan davomli zamon",q:"\"Ali genç iken çok çalışırdı.\" — Tarjimasi?",opts:["Ali yosh bo'lganida ko'p ishlaydi", "Ali yosh paytida ko'p ishlardi (odat)", "Kecha ishladi", "Ertaga ishlaydi"],ans:1,exp:"çalış+ır+dı = çalışırdı\no'tmishdagi odat."},
+  {tense:"O'tgan davomli zamon",q:"\"O her gün bana yardım ederdi.\" — Qaysi zamon?",opts:["Şimdiki", "Geçmiş (-di)", "O'tgan davomli/odatiy (-erdi)", "Gelecek"],ans:2,exp:"et+er+di = ederdi\no'tmishdagi takrorlanuvchi."},
+  {tense:"O'tgan davomli zamon",q:"\"Ben uyuyanken deprem oldu.\" — Tahlil:",opts:["Uyumak—-dı, Deprem—-ıyordu", "Uyumak—davomli, Deprem—qisqa (-du)", "Ikkalasi -dı", "Ikkalasi davomli"],ans:1,exp:"uyumak=davomli→uyuyordum.\ndeprem=qisqa→oldu."},
+  {tense:"O'tgan davomli zamon",q:"\"O her gün gülerdi.\" — Nimani anglatadi?",opts:["Hozir kulayotir", "O'tmishda har kuni kulardi (odat)", "Kecha kuldi", "Ertaga kuladi"],ans:1,exp:"gül+er+di = gülerdi\no'tmishdagi odat."},
+  {tense:"O'tgan davomli zamon",q:"\"Telefon çalarken ben duş alıyordum.\" — Tahlil:",opts:["Telefon—davomli, Duş—qisqa", "Telefon—qisqa, Duş—davomli", "Ikkalasi davomli", "Ikkalasi qisqa"],ans:1,exp:"telefon çalmak=qisqa→çaldı.\nduş almak=davomli→alıyordum."},
+  {tense:"O'tgan davomli zamon",q:"\"Ben küçükken her gece uyumadan önce ___.\" (kitob o'qirdim)",opts:["kitap okuyorum", "kitap okudum", "kitap okurdum", "kitap okuyacağım"],ans:2,exp:"oku+r+du+m = okurdum\no'tmishdagi odat."},
+  {tense:"O'tgan davomli zamon",q:"\"Ben sizi beklerken o geldi.\" — Tahlil:",opts:["Ikkalasi qisqa", "Kutmak—davomli, Kelish—qisqa (-di)", "Kutmak—qisqa, Kelish—davomli", "Ikkalasi davomli"],ans:1,exp:"beklemek=davomli→bekliyordum.\ngelmek=qisqa→geldi."},
+  {tense:"O'tgan davomli zamon",q:"\"Ali her sabah erken kalkardı.\" va \"Ali dün erken kalktı.\" — Farqi:",opts:["Farq yo'q", "Kalkardı: o'tmish odat; Kalktı: bir marta kecha", "Kalkardı: hozir; Kalktı: kelajak", "Biri rasmiy"],ans:1,exp:"kalkardı = takrorlanuvchi odat.\nkalktı = bir marta aniq voqea."},
+  {tense:"O'tgan davomli zamon",q:"\"Ben o zamanlar her gün yürürdüm.\" — Tarjimasi?",opts:["Hozir yuraman", "O paytlarda har kuni yurardim (o'tmish odat)", "Kecha yurdim", "Ertaga yuraman"],ans:1,exp:"yürü+r+dü+m = yürürdüm\no'tmishdagi odat."},
+  {tense:"O'tgan davomli zamon",q:"\"O her akşam bize gelirdi.\" — To'g'ri ma'no:",opts:["U hozir har kech keladi", "U o'tmishda har kech kelar edi (odat)", "U kecha keldi", "U ertaga keladi"],ans:1,exp:"gel+ir+di = gelirdi. O'tmish odat."},
+  {tense:"O'tgan mukammal",q:"\"Ali oraya daha önce ___.\" (avvalroq borgan edi)",opts:["gitmişti", "gidiyordu", "gidecekti", "gitti"],ans:0,exp:"git+miş+ti = gitmişti\n-miş+ti = O'TGAN MUKAMMAL. O'tgan voqeadan OLDIN."},
+  {tense:"O'tgan mukammal",q:"\"Doktor geldiğinde hasta zaten ___.\" (allaqachon ketgan edi)",opts:["gitmişti", "gidiyordu", "gitti", "gidecekti"],ans:0,exp:"git+miş+ti = gitmişti\n'Zaten' + past perfect."},
+  {tense:"O'tgan mukammal",q:"\"Film başladığında herkes yerine ___.\" (o'tirgan edi)",opts:["oturdu", "oturuyordu", "oturmuştu", "oturacaktı"],ans:2,exp:"otur+muş+tu = oturmuştu\nFilm boshlanishidan OLDIN."},
+  {tense:"O'tgan mukammal",q:"\"Siz geldiğinizde ben zaten ___.\" (allaqachon ketgan edim)",opts:["çıktım", "çıkıyordum", "çıkmıştım", "çıkacaktım"],ans:2,exp:"çık+mış+tı+m = çıkmıştım\nSiz kelishingizdan OLDIN."},
+  {tense:"O'tgan mukammal",q:"\"Ben oraya ___ için her şeyi biliyordum.\"",opts:["gidecektim", "gitmişim", "gitmiştim", "gidiyordum"],ans:2,exp:"git+miş+ti+m = gitmiştim\n1-şahs past perfect."},
+  {tense:"O'tgan mukammal",q:"\"O bize gelmeden önce ___.\" (yegan edi)",opts:["yedi", "yiyordu", "yemişti", "yiyecekti"],ans:2,exp:"ye+miş+ti = yemişti\nKelishidan OLDIN."},
+  {tense:"O'tgan mukammal",q:"Qaysi gap KETMA-KETLIKNI to'g'riroq ifodalaydi?",opts:["\"Film başlamadan önce biletleri aldım.\" — aniqroq", "\"Film başlamadan önce biletleri almıştım.\" — aniqroq", "Ikkalasi bir xil", "Ikkalasi noto'g'ri"],ans:1,exp:"almıştım: OLDIN olgan → Past Perfect aniqroq."},
+  {tense:"O'tgan mukammal",q:"\"Ben sizi beklemeden önce zaten ___.\" (ketgan edim)",opts:["gittim", "gidiyordum", "gitmiştim", "gidecektim"],ans:2,exp:"git+miş+ti+m = gitmiştim\nKutishdan ham oldin."},
+  {tense:"O'tgan mukammal",q:"\"O bize söylemeden önce ___.\" (charchagan edi)",opts:["yoruldu", "yoruluyordu", "yorulmuştu", "yorulacaktı"],ans:2,exp:"yorul+muş+tu = yorulmuştu\nAytishdan OLDIN."},
+  {tense:"O'tgan mukammal",q:"\"Ben uyandığımda o zaten ___.\" (ketgan edi)",opts:["gitti", "gidiyordu", "gitmişti", "gidecekti"],ans:2,exp:"git+miş+ti = gitmişti\nUyg'onishdan OLDIN."},
+  {tense:"O'tgan mukammal",q:"\"gitmişti\" va \"gitti\" — farqi:",opts:["Farq yo'q", "Gitmişti: ikki o'tgan voqeadan avvalroq; Gitti: oddiy o'tgan", "Gitmişti: rasmiy", "Gitmişti: ko'rmasdan"],ans:1,exp:"gitmişti = biror voqeadan OLDIN.\ngitti = oddiy o'tgan."},
+  {tense:"O'tgan mukammal",q:"\"Biz çıkana kadar o zaten ___.\" (yegan edi)",opts:["yedi", "yiyordu", "yemişti", "yiyecekti"],ans:2,exp:"ye+miş+ti = yemişti\nBiz chiqishimizdan OLDIN."},
+  {tense:"O'tgan mukammal",q:"\"Sen gelmeden önce ben ___.\" (uxlab qolgan edim)",opts:["uyudum", "uyuyordum", "uyumuştum", "uyuyacaktım"],ans:2,exp:"uyu+muş+tu+m = uyumuştum\nSen kelishingdan OLDIN."},
+  {tense:"O'tgan mukammal",q:"\"O kapıyı açtığında ben zaten ___.\" (chiqqan edim)",opts:["çıktım", "çıkıyordum", "çıkmıştım", "çıkacaktım"],ans:2,exp:"çık+mış+tı+m = çıkmıştım."},
+  {tense:"O'tgan mukammal",q:"\"Ben sizi görmeden önce zaten ___.\" (eshitgan edim)",opts:["duydum", "duyuyordum", "duymuştum", "duyacaktım"],ans:2,exp:"duy+muş+tu+m = duymuştum\nKo'rishdan OLDIN."},
+  {tense:"O'tgan mukammal",q:"\"Onlar gelmeden önce biz zaten ___.\" (yegan edik)",opts:["yedik", "yiyorduk", "yemiştik", "yiyecektik"],ans:2,exp:"ye+miş+ti+k = yemiştik\nBiz uchun past perfect."},
+  {tense:"O'tgan mukammal",q:"\"Siz geldiğinizde biz zaten ___.\" (uxlagan edik)",opts:["uyuduk", "uyuyorduk", "uyumuştuk", "uyuyacaktık"],ans:2,exp:"uyu+muş+tu+k = uyumuştuk."},
+  {tense:"O'tgan mukammal",q:"\"Ben sınıfa girdiğimde hoca zaten ___.\" (boshlagan edi)",opts:["başladı", "başlıyordu", "başlamıştı", "başlayacaktı"],ans:2,exp:"başla+mış+tı = başlamıştı."},
+  {tense:"O'tgan mukammal",q:"\"O filmi iki kez ___.\" (ikki marta ko'rgan edi)",opts:["gördü", "görüyordu", "görmüştü", "görecekti"],ans:2,exp:"gör+müş+tü = görmüştü."},
+  {tense:"O'tgan mukammal",q:"\"Ben ona yazmadan önce o zaten ___.\" (ketgan edi)",opts:["gitti", "gidiyordu", "gitmişti", "gidecekti"],ans:2,exp:"git+miş+ti = gitmişti\nYozishimdan OLDIN."},
+  {tense:"O'tgan mukammal",q:"O'tgan mukammal (-mişti) qachon?",opts:["Hozirgi", "O'tgan voqeadan OLDIN bo'lgan", "O'tmish odatiy", "O'tmishda rejalashtirilgan"],ans:1,exp:"Past perfect: ikkita o'tgandan avvalrog'i."},
+  {tense:"O'tgan mukammal",q:"\"Trenin gelmesinden önce ben zaten ___.\" (kelgan edim)",opts:["geldim", "geliyordum", "gelmiştim", "gelecektim"],ans:2,exp:"gel+miş+ti+m = gelmiştim."},
+  {tense:"O'tgan mukammal",q:"\"O bize söylediğinde biz zaten ___.\" (bilgan edik)",opts:["bildik", "biliyorduk", "bilmiştik", "bilecektik"],ans:2,exp:"bil+miş+ti+k = bilmiştik."},
+  {tense:"O'tgan mukammal",q:"\"Sen geldiğinde yemek zaten ___.\" (sovigan edi)",opts:["soğudu", "soğuyordu", "soğumuştu", "soğuyacaktı"],ans:2,exp:"soğu+muş+tu = soğumuştu."},
+  {tense:"O'tgan mukammal",q:"\"gitmişti\" ning to'g'ri ishlatilishi:",opts:["\"Ali dün erken kalktı ve işe gitmişti.\"", "\"Ali, biz varmadan önce zaten evden gitmişti.\"", "\"Ali şu an gitmişti.\"", "\"Ali yarın gidecekti.\""],ans:1,exp:"gitmişti: biz kelishimizdan OLDIN ketgan → to'g'ri."},
+  {tense:"O'tgan kelgusi",q:"\"Bugün gelecekti ama hastalandı.\" — Nimani ifodalaydi?",opts:["Oddiy o'tgan", "Hozirgi davomli", "O'tgan kelgusi — kelishi kerak edi, kelmadi", "Geniş"],ans:2,exp:"gel+ecek+ti = gelecekti\n-ecek+ti = O'TGAN KELGUSI."},
+  {tense:"O'tgan kelgusi",q:"\"O filmi izleyecekti ama arkadaşı çağırdı.\"",opts:["Hozir ko'ryapti", "Ko'rmoqchi edi (ko'rmadi)", "Ko'rdi", "Ko'radi"],ans:1,exp:"izle+yecek+ti. Rejalashtirilgan, amalga oshmagan."},
+  {tense:"O'tgan kelgusi",q:"\"Ben sana söyleyecektim ama unuttum.\"",opts:["Aytgan edim", "Aytmoqchi edim (aytmadim)", "Har doim aytardim", "Ertaga aytaman"],ans:1,exp:"söyle+yecek+ti+m. Ben uchun o'tgan kelgusi."},
+  {tense:"O'tgan kelgusi",q:"\"O yarın erken kalkacaktı ama alarm kurmaymış.\"",opts:["Erta turdi", "Hozir turyapti", "Erta turishi kerak edi (turmadi)", "Har doim erta turadi"],ans:2,exp:"kalk+acak+tı = kalkacaktı. Rejalashtirilgan."},
+  {tense:"O'tgan kelgusi",q:"\"Biz bugün buluşacaktık ama hava kötüydü.\"",opts:["Uchrashdik", "Uchrashmagan edik", "Uchrashmoqchi edik (lekin bo'lmadi)", "Ertaga uchrashamiz"],ans:2,exp:"buluş+acak+tı+k = buluşacaktık\nBiz uchun o'tgan kelgusi."},
+  {tense:"O'tgan kelgusi",q:"\"gidecekti\" va \"gitti\" — farqi:",opts:["Farq yo'q", "Gidecekti: borishi kerak edi (bormadi); Gitti: bordi", "Gidecekti: o'tgan; Gitti: kelajak", "Gidecekti: rasmiy"],ans:1,exp:"gidecekti = reja, amalga oshmagan.\ngitti = haqiqatan borgan."},
+  {tense:"O'tgan kelgusi",q:"\"Sen beni arayacaktın!\" — Ma'nosi?",opts:["Sen chaqirdingsa", "Sen chaqirmoqchi eding! (bajarilmagan va'da)", "Sen chaqirasan", "Sen har doim chaqirardin"],ans:1,exp:"ara+yacak+tı+n = arayacaktın\nBajarilmagan va'da."},
+  {tense:"O'tgan kelgusi",q:"\"O dün erken gelecekti.\" — Qachon ishlatiladi?",opts:["U erta kelganida", "U erta kelishini REJALASHTIRGAN, lekin kelmagan payt", "U har doim erta kelganda", "U ertaga erta kelishida"],ans:1,exp:"-ecekti: o'tmishdagi reja + amalga oshmagan."},
+  {tense:"O'tgan kelgusi",q:"\"Biz bu hafta tatile çıkacaktık ama iptal ettik.\"",opts:["Tatilga chiqdik", "Chiqmoqchi edik (bekor qildik)", "Har doim chiqardik", "Ertaga chiqamiz"],ans:1,exp:"çık+acak+tı+k = çıkacaktık\nO'tgan kelgusi."},
+  {tense:"O'tgan kelgusi",q:"\"O bize yardım edecekti ama meşguldü.\"",opts:["Yordam berdi", "Yordam bermoqchi edi (band edi)", "Har doim yordam berardi", "Ertaga beradi"],ans:1,exp:"et+ecek+ti = edecekti. Rejalashtirilgan."},
+  {tense:"O'tgan kelgusi",q:"\"Ben seni arayacaktım.\" — Boshqa yo'li?",opts:["Chaqirishim kerak edi (lekin chaqirmadim)", "Chaqirgandim", "Har doim chaqirardim", "Ertaga chaqiraman"],ans:0,exp:"-ecektim = Qilmoqchi edim (lekin qilmadim)."},
+  {tense:"O'tgan kelgusi",q:"\"Siz bize yardım edecektiniz!\" — Ma'nosi?",opts:["Yordam berdingiz", "Yordam berishingiz kerak edi (bermadingiz)", "Har doim yordam berardingiz", "Ertaga berasizlar"],ans:1,exp:"et+ecek+ti+niz. Siz uchun o'tgan kelgusi."},
+  {tense:"O'tgan kelgusi",q:"O'tgan kelgusi (-ecekti) qachon?",opts:["O'tmishdagi odatiy", "O'tmishda rejalashtirilgan, amalga oshmagan", "O'tgan voqeadan oldinroq", "Hozirda noreal orzu"],ans:1,exp:"-ecekti: o'tmishdagi REJA + amalga oshmagan."},
+  {tense:"O'tgan kelgusi",q:"\"onlar geleceklerdi\" va \"onlar geldiler\" — farqi:",opts:["Farq yo'q", "Geleceklerdi: reja (kelmadi); Geldiler: keldi", "Geleceklerdi: rasmiy", "Geleceklerdi: o'tgan"],ans:1,exp:"-eceklerdi = reja, amalga oshmagan.\n-diler = haqiqatan."},
+  {tense:"O'tgan kelgusi",q:"\"Ben yarın sana gelecektim ama hastalandım.\" — Ma'nosi:",opts:["Keldim", "Kelmoqchi edim (lekin kasal bo'ldim)", "Har doim kelardim", "Ertaga kelaman"],ans:1,exp:"-ecektim: rejalashtirilgan, amalga oshmagan."},
+  {tense:"Shartli gap",q:"\"Eğer hava güzel ___, parka gideceğiz.\"",opts:["olur", "olsa", "olacak", "oluyor"],ans:1,exp:"ol+sa = olsa\n-sa/-se = shartli gap. Haqiqiy kelajak shart."},
+  {tense:"Shartli gap",q:"\"Param olsa, dünya turunu yapardım.\" — Tarjimasi:",opts:["Pulim bor, qilaman", "Pulim bo'lsa edi (yo'q), qilardim", "Ertaga qilaman", "Kecha qildim"],ans:1,exp:"ol+sa = olsa (hozirda noreal)\n-ardım = amalga oshmaydigan natija."},
+  {tense:"Shartli gap",q:"\"Eğer daha dikkatli olsaydın, bu hatayı yapmazdın.\"",opts:["olursun", "olsaydın", "oldun", "olacaksın"],ans:1,exp:"ol+saydı+n = olsaydın\nO'tmish noreal shart."},
+  {tense:"Shartli gap",q:"\"Hava iyi olursa, yarın pikniğe gideceğiz.\" — Shart turi:",opts:["O'tmishda amalga oshmagan", "Hozirda noreal", "Kelajakda haqiqiy (bo'lishi mumkin)", "Har doim to'g'ri"],ans:2,exp:"ol+ur+sa = olursa\n-ursa = haqiqiy kelajak shart."},
+  {tense:"Shartli gap",q:"\"Biraz daha erken gelseydin, treni yakalardın.\" — Nimani ifodalaydi?",opts:["Sen keldingsan", "Sen ertaroq kelganingda edi (kelmading)", "Sen keladigan bo'lsang", "Sen har doim ertaroq kelarding"],ans:1,exp:"gel+seydı+n = gelseydin\nO'tmishda amalga oshmagan."},
+  {tense:"Shartli gap",q:"\"Para olsaydı, ev alırdı.\" — Tarjimasi:",opts:["Puli bor edi, oldi", "Puli bo'lsa edi (yo'q edi), olardi", "Puli bo'lsa, oladi", "Puli bor, oldi"],ans:1,exp:"ol+saydı = olsaydı (o'tmish noreal)\n-ırdı = natija."},
+  {tense:"Shartli gap",q:"\"Eğer yağmur yağmazsa, dışarı çıkacağım.\" — Shart turi:",opts:["O'tmishda amalga oshmagan", "Hozirda noreal", "Kelajakda haqiqiy", "Har doim to'g'ri"],ans:2,exp:"-mazsa = haqiqiy kelajak inkor shart."},
+  {tense:"Shartli gap",q:"\"Daha çok çalışsaydın, başarılı olurdun.\" — Kim uchun?",opts:["Muvaffaqiyatli bo'lgan", "Ko'proq ishlamagan, natijasi yomon", "Hozir ishlayotgan", "Kelajakda ishlaydigan"],ans:1,exp:"çalışsaydın = ko'proq ishlasayding (ishlamading)."},
+  {tense:"Shartli gap",q:"\"Eğer erken kalksaydım, treni kaçırmazdım.\" — Tarjimasi:",opts:["Turdim, ulgurdim", "Turganim uchun ulgurdim", "Erta turgan bo'lsam edi, o'tkazib yubormagan bo'lardim", "Erta turardim"],ans:2,exp:"kalk+saydı+m = kalksaydım\nkaçır+maz+dı+m = kaçırmazdım"},
+  {tense:"Shartli gap",q:"Haqiqiy kelajak shart uchun qaysi qo'shimcha?",opts:["olsaydı", "olsa", "olursa", "olmasa"],ans:2,exp:"ol+ur+sa = olursa\n-ursa = haqiqiy kelajak shart."},
+  {tense:"Shartli gap",q:"\"Sen olmasaydın, ne yapardım?\" — Tarjimasi:",opts:["Sen yo'q bo'lsang, nima qilaman", "Sen bo'lmasayding (bo'ldingsa yaxshi), nima qilardim", "Kelajakda nima qilardim", "Har doim shunday bo'lardi"],ans:1,exp:"ol+ma+saydı+n = olmasaydın (o'tmish noreal inkor)\n-ardım = natija."},
+  {tense:"Shartli gap",q:"\"Eğer iyi çalışırsa, sınavı geçecek.\" — Shart turi:",opts:["O'tmishda amalga oshmagan", "Hozirda noreal", "Kelajakda haqiqiy", "Har doim to'g'ri"],ans:2,exp:"çalış+ır+sa = çalışırsa\n-ırsa = haqiqiy kelajak."},
+  {tense:"Shartli gap",q:"\"Param olsaydı, sana yardım ederdim.\" — Tarjimasi:",opts:["Pulim bor, beraman", "Pulim bo'lsa, beraman", "Pulim bo'lgan bo'lsa edi (yo'q edi), berardim", "Pulim bor edi, berdim"],ans:2,exp:"ol+saydı = olsaydı (o'tmish noreal)\n-erdim = natija."},
+  {tense:"Shartli gap",q:"\"Eğer bugün hava yağmurlu olursa evde kalacağım.\" — \"olursa\" nimani ifodalaydi?",opts:["Haqiqiy kelajak: yomg'ir yog'ishi mumkin", "O'tmishda amalga oshmagan", "Hozirda noreal", "Har doim to'g'ri"],ans:0,exp:"ol+ur+sa = olursa\n-ursa = haqiqiy kelajak. Bugun yog'ishi mumkin."},
+  {tense:"Shartli gap",q:"\"Daha fazla uyusaydım, bu kadar yorgun olmazdım.\" — Tarjimasi:",opts:["Ko'proq uxladim, charchamadim", "Ko'proq uxladim, charchadim", "Ko'proq uxlaganim bo'lsa edi, bu qadar charchamagan bo'lardim", "Ertaga ko'proq uxlayman"],ans:2,exp:"uyu+saydı+m = uyusaydım (o'tmish noreal)\n-mazdım = natija inkor."},
+  {tense:"Shartli gap",q:"\"Eğer ödevimi yapmasaydım, öğretmen çok kızardı.\" — Tarjimasi:",opts:["Bajarmadim, o'qituvchi achchiqlanmadi", "Bajarmagan bo'lsam edi (bajardim), achchiqlanardi", "Bajarsam, achchiqlanmaydi", "Bajarmayman, achchiqlanadi"],ans:1,exp:"yap+ma+saydı+m = yapmasaydım (inkor noreal)\n-ardı = amalga oshmagan natija."},
+  {tense:"Shartli gap",q:"\"Hava güzel olsaydı, pikniğe giderdik.\" — Shart turi:",opts:["Haqiqiy kelajak", "Hozirda noreal", "O'tmishdagi noreal: havo yomon edi, bormasdik", "Har doim to'g'ri"],ans:2,exp:"ol+saydı = olsaydı (o'tmish noreal)\n-erdik = borgan bo'lardik."},
+  {tense:"Shartli gap",q:"3 xil shartli gap turi:",opts:["Haqiqiy kelajak (-ursa), hozirda noreal (-sa), o'tmishda noreal (-saydı)", "Faqat -sa va -saydı", "Faqat -ursa va -sa", "Barchasi -sa"],ans:0,exp:"1) Haqiqiy: -ursa\n2) Hozir noreal: -sa\n3) O'tmish noreal: -saydı"},
+  {tense:"Shartli gap",q:"\"Eğer sen de olsaydın, çok eğlenirdik.\" — Tarjimasi:",opts:["Sen bo'lsang, zavqlanaymiz", "Sen bo'lgan bo'lsayding (bo'lmading), zavqlangan bo'lardik", "Sen bo'lganing uchun zavqlangandik", "Har doim shunday"],ans:1,exp:"ol+saydı+n = olsaydın (o'tmish noreal)\n-erdik = natija."},
+  {tense:"Shartli gap",q:"\"Ona baksaydın, daha iyi anlaşılırdı.\" — Shart turi:",opts:["Haqiqiy kelajak", "Hozirda noreal", "O'tmishda amalga oshmagan", "Har doim to'g'ri"],ans:2,exp:"bak+saydı+n = baksaydın\no'tmish noreal."},
+  {tense:"Shartli gap",q:"\"Sağlığına dikkat etmeseydi hasta olmazdı.\" — Tarjimasi:",opts:["E'tibor bergan, kasal bo'lmadi", "E'tibor bermagan bo'lsa edi (berdi), kasal bo'lmagan bo'lardi", "E'tibor bersа kasal bo'lmaydi", "E'tibor bermadi, kasal bo'ldi"],ans:1,exp:"et+me+seydi (inkor noreal)\n-mazdı = natija inkor."},
+  {tense:"Shartli gap",q:"\"Bunu bilseydim, sana söylerdim.\" — Tarjimasi:",opts:["Bildim, aytdim", "Bilganim bo'lsa edi (bilmasdim), aytardim", "Bilsam, aytaman", "Har doim aytardim"],ans:1,exp:"bil+seydı+m = bilseydim (o'tmish noreal)\n-erdim = aytardim."},
+  {tense:"Shartli gap",q:"\"Param olsaydı\" vs \"Param olursa\" — farqi:",opts:["Farq yo'q", "Olsaydı: hozirda noreal (puli yo'q); Olursa: haqiqiy kelajak", "Olsaydı: kelajak; Olursa: o'tmish", "Biri rasmiy"],ans:1,exp:"olsaydı = NOREAL (puli yo'q).\nolursa = HAQIQIY kelajak."},
+  {tense:"Shartli gap",q:"\"Eğer yarın yağmur yağmazsa pikniğe gideceğiz.\" — Nimani ifodalaydi?",opts:["Yomg'ir yog'ishi aniq", "Haqiqiy kelajak inkor shart", "O'tmishda yog'maganligi", "Har doim yog'masligini"],ans:1,exp:"-mazsa = haqiqiy kelajak inkor shart."},
+  {tense:"Shartli gap",q:"\"Şartlı cümle\" (shartli gap) nima?",opts:["Shartga bog'liq gap: Agar X bo'lsa Y bo'ladi", "Faqat o'tgan zamon", "Odatiy harakat", "Kelajak reja"],ans:0,exp:"Shartli gap: shart qism + natija qism.\n3 tur: haqiqiy, hozir noreal, o'tmish noreal."},
+  {tense:"Shartli gap",q:"\"Eğer daha dikkatli okusaydın, soruları anlardın.\" — Tarjimasi:",opts:["Diqqat bilan o'qidim, tushundim", "Diqqat bilan o'qigan bo'lsayding (o'qimading), savollarni tushungan bo'larding", "Diqqat bilan o'qisang, tushunasan", "Har doim tushunarding"],ans:1,exp:"oku+saydı+n (o'tmish noreal)\n-ardın = tushunarding."},
+  {tense:"Shartli gap",q:"\"Ali erken gelseydi, biz onu görürdük.\" — Tarjimasi:",opts:["Ali erta keldi, ko'rdik", "Ali erta kelgan bo'lsaydi (kelmadi), ko'rgan bo'lardik", "Ali erta kelsa, ko'ramiz", "Ali har doim erta kelardi"],ans:1,exp:"gel+seydı = gelseydi\n-ürdük = ko'rgan bo'lardik."},
+  {tense:"Shartli gap",q:"\"Eğer yeterince uyumuş olsaydın, bu kadar yorgun olmazdın.\" — Shart turi:",opts:["Haqiqiy kelajak", "Hozirda noreal", "O'tmishda amalga oshmagan: yetarlicha uxlamagan", "Har doim to'g'ri"],ans:2,exp:"uyu+muş ol+saydı+n = uyumuş olsaydın\nO'tmish noreal: uxlamagan."},
+  {tense:"O'tgan mukammal",q:"\"O eve geldiğinde yemek zaten soğumuştu.\" — \"soğumuştu\" nimani anglatadi?",opts:["U kelganida ovqat soviyotgan edi", "U kelishidan OLDIN ovqat sovigan edi", "U kelganidan keyin sovidi", "U kelganda sovimagan edi"],ans:1,exp:"soğu+muş+tu = soğumuştu\nPast perfect: kelishidan OLDIN sovigan."},
+  {tense:"O'tgan mukammal",q:"\"Ben sınava girdiğimde konu zaten ___.\" (chiqib ketgan edi — bilmagan edim)",opts:["çıkmıştı", "çıkıyordu", "çıktı", "çıkacaktı"],ans:0,exp:"çık+mış+tı = çıkmıştı\nImtihon kirishimdan OLDIN chiqib ketgan."},
+  {tense:"O'tgan davomli zamon",q:"\"O uyurken ben çalışıyordum.\" — Tahlil:",opts:["U uyumak—qisqa, Men ishlash—davomli", "U uyumak—davomli, Men ishlash—davomli", "Ikkalasi qisqa", "U uyumak—davomli, Men ishlash—qisqa"],ans:1,exp:"uyumak = davomli → uyuyordu.\nçalışmak = davomli → çalışıyordum.\nIkki parallel davomli."},
+  {tense:"O'tgan davomli zamon",q:"\"Ben her gün camiye giderdim.\" — Bu gapda nima ifodalanmoqda?",opts:["Hozir har kuni boraman", "O'tmishda har kuni borardim (odat, endi o'zgargan)", "Kecha bordim", "Ertaga boraman"],ans:1,exp:"git+er+di+m = giderdim\no'tmishdagi odat: endi o'zgargan bo'lishi mumkin."},
+  {tense:"O'tgan kelgusi",q:"\"Onlar yarın buraya geleceklerdi ama iptal oldu.\" — Ma'nosi:",opts:["Ular keldi", "Ular kelishni rejalashtirishgan edi (bekor bo'ldi)", "Ular har doim kelardi", "Ular ertaga keladi"],ans:1,exp:"-eceklerdi: o'tgan kelgusi.\nRejalashtirilgan, lekin bekor bo'lgan."},
+  {tense:"O'tgan kelgusi",q:"\"Ben sana daha önce söyleyecektim.\" — Ma'nosi:",opts:["Avvalroq aytdim", "Avvalroq aytmoqchi edim (lekin aytmadim)", "Har doim aytardim", "Ertaga aytaman"],ans:1,exp:"-ecektim: aytmoqchi edim, qilmadim."},
+  {tense:"Shartli gap",q:"\"İyi bir öğrenci olsaydın, bu okula girebilirdin.\" — Tarjimasi:",opts:["Yaxshi talaba edingsa, bu maktabga kirdingsa", "Yaxshi talaba bo'lgan bo'lsayding (bo'lmading), kira olarding", "Yaxshi talaba bo'lsang, kirasan", "Yaxshi talaba edingsa, kirding"],ans:1,exp:"ol+saydı+n (o'tmish noreal)\n-ebilirdin = kira olarding."}
+]
+};
+function shuffle(a){const r=[...a];for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;}
+const L=['A','B','C','D'];
+let S={level:null,questions:[],currentQ:0,selected:null,answers:[]};
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('screen-'+id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function startLevel(lv){S={level:lv,questions:shuffle(QUESTIONS[lv]),currentQ:0,selected:null,answers:[]};renderQ();showScreen('quiz');}
+function goHome(){showScreen('welcome')}
+function retryLevel(){startLevel(S.level)}
+function renderQ(){
+  const{questions,currentQ,level}=S,q=questions[currentQ],total=questions.length,meta=LEVEL_META[level];
+  document.getElementById('progress-label').textContent=(currentQ+1)+' / '+total;
+  document.getElementById('progress-fill').style.width=(currentQ/total*100)+'%';
+  document.getElementById('level-tag').textContent=meta.label+' daraja';
+  const b=document.getElementById('tense-badge');b.textContent=q.tense;b.style.background=TC[q.tense]||'#1a3a5c';
+  document.getElementById('question-text').textContent=q.q;
+  const g=document.getElementById('options-grid');g.innerHTML='';
+  q.opts.forEach((o,i)=>{const btn=document.createElement('button');btn.className='option-btn';btn.innerHTML='<span class="opt-letter">'+L[i]+'</span>'+esc(o);btn.onclick=()=>handleAnswer(i);g.appendChild(btn);});
+  document.getElementById('explanation-area').style.display='none';
+  const c=document.getElementById('question-card');c.style.animation='none';void c.offsetHeight;c.style.animation='slideIn .25s ease';
+}
+function handleAnswer(i){
+  if(S.selected!==null)return;S.selected=i;
+  const q=S.questions[S.currentQ],correct=i===q.ans;
+  S.answers.push({correct,tense:q.tense});
+  document.querySelectorAll('.option-btn').forEach((btn,idx)=>{
+    btn.classList.add('answered');
+    if(idx===q.ans)btn.classList.add('correct');
+    else if(idx===i)btn.classList.add('wrong');
+    else btn.classList.add('dimmed');
+    btn.onclick=null;
+  });
+  const box=document.getElementById('explanation-box'),head=document.getElementById('exp-head');
+  if(correct){box.classList.remove('wrong-exp');head.className='exp-head c';head.textContent="✅ To'g'ri!";}
+  else{box.classList.add('wrong-exp');head.className='exp-head w';head.textContent="❌ Noto'g'ri. To'g'ri javob: "+L[q.ans]+') '+q.opts[q.ans];}
+  document.getElementById('exp-text').textContent=q.exp;
+  const area=document.getElementById('explanation-area');area.style.display='block';
+  const isLast=S.currentQ+1>=S.questions.length;
+  document.getElementById('next-btn').textContent=isLast?"📊 Natijalarni ko'rish":"Keyingi savol →";
+  setTimeout(()=>area.scrollIntoView({behavior:'smooth',block:'nearest'}),80);
+}
+function nextQuestion(){S.currentQ++;S.selected=null;if(S.currentQ>=S.questions.length)showResults();else renderQ();}
+function showResults(){
+  const{answers,questions,level}=S,score=answers.filter(a=>a.correct).length,total=questions.length,meta=LEVEL_META[level];
+  const pct=score/total;
+  let emoji,msg;
+  if(pct===1){emoji="🏆";msg="Mukammal! 100 dan 100 — siz bu darajani to'liq egallagan!";}
+  else if(pct>=0.9){emoji="🥇";msg="Ajoyib natija! Juda oz xato qildingiz.";}
+  else if(pct>=0.8){emoji="⭐";msg="Juda yaxshi! Ozgina mashq bilan mukammal bo'lasiz.";}
+  else if(pct>=0.7){emoji="👍";msg="Yaxshi natija! Qiyinroq mavzularni takrorlang.";}
+  else if(pct>=0.6){emoji="📖";msg="O'rtacha. Ba'zi zamonlarni qayta ko'rib chiqing.";}
+  else if(pct>=0.4){emoji="📚";msg="Ko'proq mashq kerak. Izohlarni diqqat bilan o'qing.";}
+  else{emoji="💪";msg="Davom eting! Har bir xatoda ko'proq o'rganasiz.";}
+  document.getElementById('result-emoji').textContent=emoji;
+  document.getElementById('result-sub').textContent=meta.label+' — '+meta.title;
+  document.getElementById('score-num').textContent=score;
+  document.getElementById('score-denom').textContent='/ '+total;
+  document.getElementById('score-msg-text').textContent=msg;
+  document.getElementById('progress-fill').style.width='100%';
+  const map={};
+  answers.forEach((a,i)=>{const t=questions[i].tense;if(!map[t])map[t]={correct:0,total:0};map[t].total++;if(a.correct)map[t].correct++;});
+  const list=document.getElementById('breakdown-list');list.innerHTML='';
+  Object.entries(map).forEach(([tense,stat])=>{
+    const r=stat.correct/stat.total,cls=r>=0.7?'good':r>=0.4?'mid':'bad';
+    const row=document.createElement('div');row.className='breakdown-row';
+    row.innerHTML='<span class="br-tense" style="color:'+(TC[tense]||'#1a3a5c')+'">'+esc(tense)+'</span><span class="br-score '+cls+'">'+stat.correct+'/'+stat.total+'</span>';
+    list.appendChild(row);
+  });
+  showScreen('results');
+}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+</script>
+</body>
+</html>
